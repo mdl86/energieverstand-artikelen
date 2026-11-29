@@ -86,6 +86,22 @@ De eerste kolom is het onderwerp van de rij. Op een telefoon wordt elke rij een 
 <!-- /wp:details -->
 ```
 
+## Affiliatelink (alleen links uit AFFILIATE.md)
+
+```
+<!-- wp:paragraph -->
+<p>Tekst met <a href="https://voorbeeld-uit-affiliate-md/" rel="sponsored nofollow">de naam van de aanbieder</a>.</p>
+<!-- /wp:paragraph -->
+```
+
+## Melding bij affiliatelinks (direct onder "In het kort", alleen als er een affiliatelink in het artikel staat)
+
+```
+<!-- wp:paragraph {"className":"ev-melding"} -->
+<p class="ev-melding">In dit artikel staan gesponsorde links. Als je via zo'n link iets koopt of afsluit, kan energieverstand.nl een vergoeding krijgen. Dat verandert niets aan de inhoud.</p>
+<!-- /wp:paragraph -->
+```
+
 ## Bronnen (helemaal onderaan)
 
 ```

@@ -20,7 +20,23 @@ Harde regels:
 - Geen persoonlijk financieel, fiscaal of juridisch advies. Leg uit hoe het zit en verwijs voor de eigen situatie naar de officiële instantie.
 - Politiek omstreden punten beschrijf je neutraal: wat is besloten, wat is voorgesteld, door wie.
 - Neem geen zinnen over uit bronnen; schrijf alles in eigen woorden.
-- Geen affiliatelinks, geen koopknoppen, geen afbeeldingen.
+- Geen koopknoppen, geen afbeeldingen.
+- Affiliatelinks mogen, maar alleen de links die letterlijk in `AFFILIATE.md` staan. Staat er voor een aanbieder geen link in dat bestand, dan plaats je geen affiliatelink en verzin je er geen. Zie "Affiliatelinks" hieronder.
+
+## Affiliatelinks
+
+De site verdient geld met affiliatelinks (onder meer via Daisycon). Dat mag de inhoud niet sturen.
+
+- Gebruik alleen links uit `AFFILIATE.md`, exact zoals ze daar staan. Is dat bestand leeg of ontbreekt de aanbieder, dan komt er geen affiliatelink in het artikel.
+- Hoogstens 3 affiliatelinks per artikel, alleen waar de aanbieder echt bij het onderwerp past en in de tekst al genoemd wordt. Nooit in "In het kort" en nooit in de bronnenlijst.
+- Elke affiliatelink krijgt `rel="sponsored nofollow"`, volgens `SJABLONEN.md`.
+- Staat er minstens één affiliatelink in het artikel, dan komt direct onder "In het kort" de melding uit `SJABLONEN.md` dat de site aan sommige links kan verdienen.
+- De feiten, de volgorde en het oordeel hangen nooit af van de vraag of er een affiliatelink is. Nadelen en waarschuwingen van onafhankelijke bronnen (zoals Milieu Centraal of de Consumentenbond) blijven staan, ook bij aanbieders met een link.
+- Geen verkooptaal rond de link: geen "beste keuze", "nu kopen" of "aanrader" uit eigen naam.
+
+## Merk- en productartikelen
+
+Bij een onderwerp over één merk of product beschrijf je wat de fabrikant of verkoper zelf opgeeft (capaciteit, vermogen, prijs, garantie), steeds met "fabrikant" of "verkoper" erbij en prijzen met "gecheckt op". Vul dat aan met wat onafhankelijke bronnen zeggen. Schrijf nooit alsof de redactie het product heeft gebruikt of getest, en noem het artikel geen review of test. Ook hier gelden minstens vier bronnen, waarvan twee van het officiële soort.
 
 ## Stap 3: schrijven
 
@@ -47,6 +63,7 @@ Laat het artikel controleren door een aparte agent die het schrijven niet heeft 
 - elke bron opnieuw ophalen;
 - elk cijfer, bedrag, percentage, datum en elke regel terugvinden in een bron en per bewering "klopt", "klopt niet" of "niet te vinden" geven;
 - nagaan of er iets staat dat als getest, als persoonlijk advies of als verkooppraat leest.
+- nagaan of elke affiliatelink letterlijk in `AFFILIATE.md` staat, `rel="sponsored nofollow"` heeft, en of de melding onder "In het kort" er staat.
 
 Verwerk het oordeel: wat niet klopt verbeter je, wat niet te vinden is schrap je.
 
