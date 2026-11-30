@@ -1,0 +1,91 @@
+<?php
+/**
+ * Artikel.
+ */
+get_header();
+
+while ( have_posts() ) :
+	the_post();
+	$ev_cat = ev_hoofdcategorie();
+	list( $ev_inhoud, $ev_toc ) = ev_inhoud_met_toc( apply_filters( 'the_content', get_the_content() ) );
+	$ev_werk = get_page_by_path( 'hoe-wij-werken' );
+	$ev_meer = get_posts( array(
+		'numberposts'  => 3,
+		'post__not_in' => array( get_the_ID() ),
+		'category__in' => $ev_cat ? array( $ev_cat->term_id ) : array(),
+	) );
+	if ( ! $ev_meer ) {
+		$ev_meer = get_posts( array( 'numberposts' => 3, 'post__not_in' => array( get_the_ID() ) ) );
+	}
+	?>
+	<section class="ev-kop ev-zacht">
+		<div class="ev-wrap ev-kop__in">
+			<nav class="ev-kruimel" aria-label="Kruimelpad">
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
+				<?php if ( $ev_cat ) : ?>
+					<span aria-hidden="true">/</span>
+					<a href="<?php echo esc_url( get_category_link( $ev_cat ) ); ?>"><?php echo esc_html( $ev_cat->name ); ?></a>
+				<?php endif; ?>
+			</nav>
+			<h1><?php the_title(); ?></h1>
+			<?php if ( has_excerpt() ) : ?>
+				<p class="ev-kop__intro"><?php echo esc_html( get_the_excerpt() ); ?></p>
+			<?php endif; ?>
+			<div class="ev-kop__meta">
+				<span>Door de redactie van Energieverstand</span>
+				<span>Bijgewerkt op <time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( ev_datum() ); ?></time></span>
+				<span><?php echo esc_html( ev_leestijd() ); ?> minuten leestijd</span>
+			</div>
+		</div>
+	</section>
+
+	<div class="ev-wrap ev-artikel-rij">
+		<article class="ev-artikel">
+			<?php if ( ev_heeft_betaalde_links( $ev_inhoud ) ) : ?>
+				<p class="ev-melding">In dit artikel staan links naar winkels. Koop je daar iets, dan krijgen wij soms een vergoeding.
+					<?php if ( $ev_werk ) : ?><a href="<?php echo esc_url( get_permalink( $ev_werk ) ); ?>#verdienen">Hoe wij geld verdienen</a><?php endif; ?>
+				</p>
+			<?php endif; ?>
+			<?php
+			// De inhoudsopgave komt na het blok "In het kort" als het artikel daarmee begint.
+			$ev_kort_einde = 0;
+			if ( preg_match( '/^\s*<div class="wp-block-group ev-kort">.*?<\/ul>\s*(<\/div>\s*){1,2}/s', $ev_inhoud, $ev_m ) ) {
+				$ev_kort_einde = strlen( $ev_m[0] );
+			}
+			?>
+			<div class="ev-inhoud">
+				<?php
+				echo substr( $ev_inhoud, 0, $ev_kort_einde ); // phpcs:ignore WordPress.Security.EscapeOutput
+				echo $ev_toc; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo substr( $ev_inhoud, $ev_kort_einde ); // phpcs:ignore WordPress.Security.EscapeOutput
+				?>
+			</div>
+			<p class="ev-over">
+				<strong>Over dit artikel</strong>
+				Geschreven door de redactie van Energieverstand. De feiten zijn nagekeken bij de bronnen die in het artikel staan.
+				<?php if ( $ev_werk ) : ?>
+					<a href="<?php echo esc_url( get_permalink( $ev_werk ) ); ?>">Lees hoe wij werken</a> of <a href="<?php echo esc_url( get_permalink( $ev_werk ) ); ?>#fout-melden">meld een fout</a>.
+				<?php endif; ?>
+			</p>
+		</article>
+
+		<aside class="ev-zij">
+			<div class="ev-zijkaart">
+				<span class="ev-zijkaart__kop">Twijfel je nog?</span>
+				<p>Kies je situatie en lees de uitleg die daarbij hoort.</p>
+				<a class="ev-knop" href="<?php echo esc_url( home_url( '/#keuzehulp' ) ); ?>">Start de keuzehulp</a>
+			</div>
+			<?php if ( $ev_meer ) : ?>
+			<div class="ev-leesook">
+				<span class="ev-leesook__kop">Lees ook</span>
+				<?php foreach ( $ev_meer as $ev_post ) : ?>
+					<a href="<?php echo esc_url( get_permalink( $ev_post ) ); ?>"><?php echo esc_html( get_the_title( $ev_post ) ); ?></a>
+				<?php endforeach; ?>
+			</div>
+			<?php endif; ?>
+		</aside>
+	</div>
+	<?php
+endwhile;
+
+get_footer();
