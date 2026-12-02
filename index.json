@@ -6,5 +6,9 @@
  {
   "slug": "subsidie-thuisbatterij",
   "versie": 1
+ },
+ {
+  "slug": "thuisbatterij-capaciteit",
+  "versie": 1
  }
 ]
