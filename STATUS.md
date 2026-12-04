@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 4 december 2026.
+Laatst bijgewerkt: 4 december 2026 (middag).
 
 ## De site
 
@@ -10,7 +10,7 @@ Laatst bijgewerkt: 4 december 2026.
 - Hosting en domein: mijn.host, Starter-pakket (gedeeld met zwolsblond.nl). Domein geregistreerd op 29 november 2026.
 - WordPress, sitetaal Nederlands, tijdzone Amsterdam, adressen in de vorm `/titel/`.
 - Thema: Energieverstand (bron in `wordpress/thema/`). Op de site draait versie 1.0.0. Versie 1.0.1 in deze map verschilt alleen in de standaardteksten voor een verse installatie; de live site heeft die teksten al met de hand goed staan. Ontwerp: https://claude.ai/artifact/1zkJY97fmXGLJGEMYR86AF
-- Plugins: Energieverstand – artikelen ophalen 1.1.0 (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop). Akismet en Hello Dolly staan uit.
+- Plugins: Energieverstand – artikelen ophalen 1.1.0 (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
 - Footer: "© 2026 energieverstand.nl. De informatie op deze site is algemeen en geen persoonlijk advies."
 - Contact op de site: info@energieverstand.nl (alias bij mijn.host). Geen naam, bedrijfsnaam, adres of KVK-nummer op de site: uitdrukkelijke wens van de eigenaar.
 - WordPress-gebruiker heet naar buiten "Redactie". Auteurspagina's sturen door naar de homepage, de gebruikerslijst is dicht, geen gebruikers in de sitemap.
@@ -18,8 +18,8 @@ Laatst bijgewerkt: 4 december 2026.
 
 ## Zoekmachines
 
-- Google Search Console: domein geverifieerd via TXT-record bij mijn.host (naast het SPF-record van mijn.host, dat moet blijven). Sitemap `wp-sitemap.xml` ingediend, indexering aangevraagd voor homepage en eerste artikelen.
-- Google Analytics via Site Kit, met toestemmingsmodus via Complianz.
+- Google Search Console onder het Google-account info@energieverstand.nl (los van de andere sites van de eigenaar): domein geverifieerd via TXT-record bij mijn.host (naast het SPF-record van mijn.host, dat moet blijven). Sitemap `wp-sitemap.xml` ingediend, indexering aangevraagd voor homepage en eerste artikelen.
+- Google Analytics (GA4, G-KT057RCWGT) via Site Kit. Sinds 4 december 2026 staat in Site Kit de Toestemmingsmodus aan, samen met WP Consent API: Analytics staat standaard op 'geweigerd' tot de bezoeker in de Complianz-melding akkoord geeft (gecontroleerd in de broncode van de site).
 
 ## Hoe artikelen op de site komen
 
@@ -51,13 +51,20 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 
 ## Open
 
-- Cookiemelding nalopen in een privévenster: verschijnt de melding en meet Analytics pas na akkoord.
 - Testen of mail aan info@energieverstand.nl aankomt.
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
 - Daisycon-status doorgeven en links in `AFFILIATE.md` zetten.
 - Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
 
+## De robot op de server
+
+- Hetzner-server van de eigenaar (naam ubuntu-4gb-fsn1-2; de eigenaar logt in met ssh vanaf zijn MacBook, in de terminal van VS Code). Let op: hij heeft ook een tweede server (iq-ads-agent) voor ander werk.
+- Map `~/artikelrobot`: één kloon per site, deploy key per site (bij GitHub onder Settings > Deploy keys, met schrijfrecht), API-sleutels in `~/artikelrobot/.env`. Deze site gebruikt een eigen sleutel (`ANTHROPIC_API_KEY_ENERGIEVERSTAND`), zodat de kosten per site te zien zijn in console.anthropic.com.
+- Gestart door cron (tijden in UTC): nieuw artikel ma/wo/vr 11:22, bijwerken zo 12:07. Installeren of bijwerken: `bash <(curl -fsSL https://raw.githubusercontent.com/mdl86/proudkids-artikelen/main/tools/robot/installeer.sh)`; het script laat daarna de planning zien.
+- Met de hand: `~/artikelrobot/draai.sh energieverstand nieuw` (met `--proef` om niets te publiceren). Log: `~/artikelrobot/logs/energieverstand.log`.
+- De code van de robot is gelijk aan die in `mdl86/proudkids-artikelen`; wijzig hem in beide mappen.
+- Kosten per artikel ruwweg 70.000 tokens in en 15.000 uit (orde van grootte enkele tientallen centen).
+
 ## Onbekend
 
-- Welke server de robot precies draait en hoe hij gestart wordt (cron of anders). Gebouwd in een ander gesprek, zie de commit "Artikelrobot voor eigen server" van 30 november 2026.
 - Of Daisycon al is aangevraagd of goedgekeurd.
