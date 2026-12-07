@@ -18,6 +18,7 @@ Laatst bijgewerkt: 7 december 2026 (middag, robot-code gelijkgetrokken met proud
 
 ## Zoekmachines
 
+- Search Console-cijfers staan sinds 7 december 2026 in het weekoverzicht (privé-repository `mdl86/sites-rapport`): de robotgebruiker `artikelrobot-rapport@primeval-camera-517013-k3.iam.gserviceaccount.com` heeft hier rechten "Beperkt".
 - Google Search Console onder het Google-account info@energieverstand.nl (los van de andere sites van de eigenaar): domein geverifieerd via TXT-record bij mijn.host (naast het SPF-record van mijn.host, dat moet blijven). Sitemap `wp-sitemap.xml` ingediend, indexering aangevraagd voor homepage en eerste artikelen.
 - Google Analytics (GA4, G-KT057RCWGT) via Site Kit. Sinds 4 december 2026 staat in Site Kit de Toestemmingsmodus aan, samen met WP Consent API: Analytics staat standaard op 'geweigerd' tot de bezoeker in de Complianz-melding akkoord geeft (gecontroleerd in de broncode van de site).
 
