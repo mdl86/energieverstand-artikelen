@@ -2,15 +2,15 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 7 december 2026 (avond: thema 1.0.4 en plugin 1.5.0 live, foto's, privacy).
+Laatst bijgewerkt: 7 december 2026 (laat: versies thema en plugin rechtgezet, artikel van 7 december in de lijst).
 
 ## De site
 
 - Adres: https://energieverstand.nl. Nederlandstalige uitlegsite over energie in huis: thuisbatterij, stekkerbatterij, laadpaal, regels en geld.
 - Hosting en domein: mijn.host, Starter-pakket (gedeeld met zwolsblond.nl). Domein geregistreerd op 29 november 2026.
 - WordPress, sitetaal Nederlands, tijdzone Amsterdam, adressen in de vorm `/titel/`.
-- Thema: Energieverstand (bron in `wordpress/thema/`). Op de site draait versie 1.0.0. Versie 1.0.1 in deze map verschilt alleen in de standaardteksten voor een verse installatie; de live site heeft die teksten al met de hand goed staan. Ontwerp: https://claude.ai/artifact/1zkJY97fmXGLJGEMYR86AF
-- Plugins: Energieverstand – artikelen ophalen 1.1.0 (1.2.0 staat klaar in deze map, zie Open) (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
+- Thema: Energieverstand (bron in `wordpress/thema/`). Op de site draait versie 1.0.4 (sinds 7 december 2026), gelijk aan deze map. Ontwerp: https://claude.ai/artifact/1zkJY97fmXGLJGEMYR86AF
+- Plugins: Energieverstand – artikelen ophalen 1.5.0 (live sinds 7 december 2026) (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
 - Footer: "© 2026 energieverstand.nl. De informatie op deze site is algemeen en geen persoonlijk advies."
 - Contact op de site: info@energieverstand.nl (alias bij mijn.host). Geen naam, bedrijfsnaam, adres of KVK-nummer op de site: uitdrukkelijke wens van de eigenaar.
 - WordPress-gebruiker heet naar buiten "Redactie". Auteurspagina's sturen door naar de homepage, de gebruikerslijst is dicht, geen gebruikers in de sitemap.
@@ -42,6 +42,7 @@ Reserve: de geplande taak "Energieverstand – nieuw artikel" in Claude (in de c
 | 30 nov 2026 | subsidie-thuisbatterij |
 | 2 dec 2026 | thuisbatterij-capaciteit |
 | 4 dec 2026 | btw-terugvragen-thuisbatterij |
+| 7 dec 2026 | beste-thuisbatterij-met-stekker |
 
 De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De robot werkt ze dus niet bij.
 
@@ -76,4 +77,4 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 ## Onbekend
 
 - Wanneer Daisycon de media goedkeurt.
-- De robot op de server, voor zover bekend: Hetzner-server ubuntu-4gb-fsn1-2, map `~/artikelrobot/energieverstand`, eigen sleutel `ANTHROPIC_API_KEY_ENERGIEVERSTAND` in `~/artikelrobot/.env`, cron (UTC) nieuw ma/wo/vr 11:22 en bijwerken zo 12:07, log in `~/artikelrobot/logs/energieverstand.log`. Laatste artikel door de robot: 4 december 2026. Vanaf hier niet te controleren: of de cron-regels er nog zo staan (`crontab -l | grep artikelrobot`) en of de eigen sleutel echt in `.env` staat (anders valt hij terug op de algemene `ANTHROPIC_API_KEY`; te zien in console.anthropic.com).
+- De robot op de server, voor zover bekend: Hetzner-server ubuntu-4gb-fsn1-2, map `~/artikelrobot/energieverstand`, eigen sleutel `ANTHROPIC_API_KEY_ENERGIEVERSTAND` in `~/artikelrobot/.env`, cron (UTC) nieuw ma/wo/vr 11:22 en bijwerken zo 12:07, log in `~/artikelrobot/logs/energieverstand.log`. Laatste artikel door de robot: 7 december 2026. Vanaf hier niet te controleren: of de cron-regels er nog zo staan (`crontab -l | grep artikelrobot`) en of de eigen sleutel echt in `.env` staat (anders valt hij terug op de algemene `ANTHROPIC_API_KEY`; te zien in console.anthropic.com).
