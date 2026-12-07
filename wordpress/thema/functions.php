@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EV_VERSIE', '1.0.2' );
+define( 'EV_VERSIE', '1.0.3' );
 
 require get_template_directory() . '/inc/inhoud.php';
 
@@ -75,7 +75,7 @@ function ev_instelling( $naam ) {
 		'ev_hero_intro'   => 'Thuisbatterij, stekkerbatterij of laadpaal: wij leggen uit wat het is, wat het kost en of het voor jouw huis loont. Met bronnen bij elk artikel.',
 		'ev_basis_url'    => '',
 		'ev_footer_tekst' => 'energieverstand.nl. De informatie op deze site is algemeen en geen persoonlijk advies.',
-		'ev_email'        => '',
+		'ev_email'        => 'info@energieverstand.nl',
 		'ev_mail_actie'   => '',
 		'ev_mail_veld'    => 'email',
 	);
@@ -109,9 +109,10 @@ add_action( 'customize_register', function ( $c ) {
 } );
 
 add_shortcode( 'ev_email', function () {
+	// Nooit terugvallen op het beheerdersadres: dat is privé. Alleen een adres op het eigen domein mag publiek.
 	$adres = ev_instelling( 'ev_email' );
-	if ( ! $adres ) {
-		$adres = get_option( 'admin_email' );
+	if ( ! $adres || ! preg_match( '/@energieverstand\\.nl$/i', $adres ) ) {
+		$adres = 'info@energieverstand.nl';
 	}
 	$adres = antispambot( $adres );
 	return '<a href="mailto:' . esc_attr( $adres ) . '">' . esc_html( $adres ) . '</a>';
