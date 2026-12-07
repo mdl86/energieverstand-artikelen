@@ -33,5 +33,9 @@
     "NL",
     "BE"
   ],
-  "daisycon_banner_voorkeur": []
+  "daisycon_banner_voorkeur": [],
+  "daisycon_categorieen": [],
+  "daisycon_aanmelden_per_week": 0,
+  "daisycon_blokkade": [],
+  "daisycon_aliassen": {}
 }
