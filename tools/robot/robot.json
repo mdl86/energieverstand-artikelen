@@ -28,7 +28,7 @@
     "tno.nl",
     "pbl.nl"
   ],
-  "foto_zoeken": false,
+  "foto_zoeken": true,
   "daisycon_landen": [
     "NL",
     "BE"
