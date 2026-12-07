@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 4 december 2026 (middag).
+Laatst bijgewerkt: 7 december 2026.
 
 ## De site
 
@@ -68,3 +68,4 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 ## Onbekend
 
 - Of Daisycon al is aangevraagd of goedgekeurd.
+- De robot op de server, voor zover bekend: Hetzner-server ubuntu-4gb-fsn1-2, map `~/artikelrobot/energieverstand`, eigen sleutel `ANTHROPIC_API_KEY_ENERGIEVERSTAND` in `~/artikelrobot/.env`, cron (UTC) nieuw ma/wo/vr 11:22 en bijwerken zo 12:07, log in `~/artikelrobot/logs/energieverstand.log`. Laatste artikel door de robot: 4 december 2026. Vanaf hier niet te controleren: of de cron-regels er nog zo staan (`crontab -l | grep artikelrobot`) en of de eigen sleutel echt in `.env` staat (anders valt hij terug op de algemene `ANTHROPIC_API_KEY`; te zien in console.anthropic.com).
