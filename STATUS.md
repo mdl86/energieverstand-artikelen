@@ -52,6 +52,12 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - `tools/robot/daisycon.py` (draait vanuit de proudkids-kloon op de server, elke nacht 4:43 UTC) zet goedgekeurde campagnes vanzelf in `AFFILIATE.md`, tussen de daisycon-markeringen, en brede banners in `banners.json`. Plugin 1.5.0 en thema 1.0.4 (live sinds 7 december 2026, avond) tonen banners uit `banners.json` op dezelfde plekken als proudkids (homepage; in het artikel en zijbalk alleen in het proudkids-thema). Zolang `banners.json` leeg is, verandert er niets zichtbaars.
 - AdSense: gepland voor half januari 2027. Dan is een door Google gecertificeerde cookiemelding nodig; bij Complianz zit dat in een betaald pakket.
 
+## Volgende site (analyse 7 december 2026)
+
+- Uitgezocht met Daisycon, Ubersuggest, Keyword Planner en Google Trends. Beste kandidaat: private lease (naam privateleaseverstand.nl, nog niet geregistreerd). Tweede: uitvaartverzekering (uitvaartverzekeringgids.nl). Voor energieverstand: "energie vergelijken".
+- Advies: nog niet bouwen. In maart/april 2027 in Search Console en Daisycon kijken of energieverstand werkt; zo ja, dan private lease met dezelfde robot. Hosting regelt de eigenaar zelf (Starter-pakket bij mijn.host is vol).
+- Volledige analyse: Google Doc "Nieuwe sites - analyse uitvaart en private lease (7 december 2026)" in de Google Drive van de eigenaar.
+
 ## Open
 
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
