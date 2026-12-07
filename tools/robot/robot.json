@@ -37,5 +37,11 @@
   "daisycon_categorieen": [],
   "daisycon_aanmelden_per_week": 0,
   "daisycon_blokkade": [],
-  "daisycon_aliassen": {}
+  "daisycon_aliassen": {},
+  "foto_reservetermen": {
+    "thuisbatterij": "solar panels house roof",
+    "stekkerbatterij": "solar panels balcony",
+    "laadpaal": "electric car charging home",
+    "regels-en-geld": "solar panels house roof"
+  }
 }
