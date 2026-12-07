@@ -10,7 +10,7 @@ Laatst bijgewerkt: 7 december 2026 (ochtend, na Daisycon-koppeling).
 - Hosting en domein: mijn.host, Starter-pakket (gedeeld met zwolsblond.nl). Domein geregistreerd op 29 november 2026.
 - WordPress, sitetaal Nederlands, tijdzone Amsterdam, adressen in de vorm `/titel/`.
 - Thema: Energieverstand (bron in `wordpress/thema/`). Op de site draait versie 1.0.0. Versie 1.0.1 in deze map verschilt alleen in de standaardteksten voor een verse installatie; de live site heeft die teksten al met de hand goed staan. Ontwerp: https://claude.ai/artifact/1zkJY97fmXGLJGEMYR86AF
-- Plugins: Energieverstand – artikelen ophalen 1.1.0 (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
+- Plugins: Energieverstand – artikelen ophalen 1.1.0 (1.2.0 staat klaar in deze map, zie Open) (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
 - Footer: "© 2026 energieverstand.nl. De informatie op deze site is algemeen en geen persoonlijk advies."
 - Contact op de site: info@energieverstand.nl (alias bij mijn.host). Geen naam, bedrijfsnaam, adres of KVK-nummer op de site: uitdrukkelijke wens van de eigenaar.
 - WordPress-gebruiker heet naar buiten "Redactie". Auteurspagina's sturen door naar de homepage, de gebruikerslijst is dicht, geen gebruikers in de sitemap.
@@ -47,14 +47,15 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 ## Geld
 
 - Daisycon: media "Energieverstand" is aangemeld en wordt op 7 december 2026 door Daisycon beoordeeld (kan een paar dagen duren). Daarna aanmelden voor campagnes die passen (thuisbatterij, laadpaal, energiecontract).
-- `tools/robot/daisycon.py` (draait vanuit de proudkids-kloon op de server, elke nacht 4:43 UTC) zet goedgekeurde campagnes vanzelf in `AFFILIATE.md`, tussen de daisycon-markeringen, en brede banners in `banners.json`. Deze site toont nog geen banners: daarvoor moeten thema en plugin dezelfde aanpassing krijgen als proudkids (plugin 1.3.0, thema 1.0.2).
+- `tools/robot/daisycon.py` (draait vanuit de proudkids-kloon op de server, elke nacht 4:43 UTC) zet goedgekeurde campagnes vanzelf in `AFFILIATE.md`, tussen de daisycon-markeringen, en brede banners in `banners.json`. Plugin 1.2.0 en thema 1.0.2 in deze map tonen een banner uit `banners.json` boven "Zo werken wij" (zoals proudkids). Ze staan nog niet op de site: op 7 december was er in Chrome niet ingelogd op energieverstand.nl. Zolang `banners.json` leeg is, verandert er niets zichtbaars.
 - AdSense: gepland voor half januari 2027. Dan is een door Google gecertificeerde cookiemelding nodig; bij Complianz zit dat in een betaald pakket.
 
 ## Open
 
 - Testen of mail aan info@energieverstand.nl aankomt.
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
-- Na goedkeuring door Daisycon: aanmelden voor passende campagnes, en beslissen of er een banner op de homepage komt.
+- Na goedkeuring door Daisycon: aanmelden voor passende campagnes.
+- Plugin 1.2.0 en thema 1.0.2 uploaden (zip van `wordpress/plugin/` als map `energieverstand-ophalen`, van `wordpress/thema/` als map `energieverstand`), daarna LiteSpeed-cache legen.
 - Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
 
 ## De robot op de server
