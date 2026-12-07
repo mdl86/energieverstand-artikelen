@@ -71,6 +71,7 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 
 ## Privacy
 
+- 7 december 2026 (avond, later): thema 1.0.4 en plugin 1.5.0 staan live (privé-adresbeveiliging, keuzehulpknop licht de keuzehulp op, plugin haalt foto's op en kent de advertentieplekken). 4 van de 7 artikelen hebben een foto; stekkerbatterij, salderingsregeling en thuisbatterij-met-stekker nog niet (de robot probeert het bij elke run).
 - 7 december 2026 (avond): thema 1.0.3 in deze map valt nooit meer terug op het WordPress-beheerdersadres (dat is privé); `[ev_email]` toont alleen een adres op @energieverstand.nl, anders info@energieverstand.nl. Nog niet geüpload (niet ingelogd), maar de live site toont al info@energieverstand.nl; scan van alle pagina's, feeds en wp-json/users: geen privé-adres gevonden. Uploaden bij de volgende keer inloggen.
 
 ## Onbekend
