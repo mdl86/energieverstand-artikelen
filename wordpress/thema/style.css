@@ -1,7 +1,7 @@
 /*
 Theme Name: Energieverstand
 Description: Snel, toegankelijk thema voor energieverstand.nl. Uitleg- en vergelijkingssite over energie in huis.
-Version: 1.0.3
+Version: 1.0.4
 Requires at least: 6.4
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -261,3 +261,6 @@ p{margin:0}
 .ev-stapel td:last-child>a:only-child{display:flex;margin-top:10px}
 }
 @media print{.ev-header,.ev-footer,.ev-zij,.ev-toc{display:none}}
+@keyframes ev-aandacht{0%{box-shadow:0 0 0 0 var(--ev-accent)}40%{box-shadow:0 0 0 8px var(--ev-accent)}100%{box-shadow:0 0 0 0 transparent}}
+.ev-keuze--aandacht{animation:ev-aandacht 1.6s ease-out 1}
+#keuzehulp{scroll-margin-top:90px}
