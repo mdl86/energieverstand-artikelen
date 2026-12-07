@@ -110,6 +110,8 @@ $ev_onderwerpen = ev_onderwerpen();
 </section>
 <?php endif; ?>
 
+<?php if ( function_exists( 'ev_daisycon_banner' ) ) { echo ev_daisycon_banner(); } ?>
+
 <section class="ev-werkwijze">
 	<div class="ev-wrap ev-sectie">
 		<h2 class="ev-sectiekop">Zo werken wij</h2>
