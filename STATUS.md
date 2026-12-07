@@ -12,7 +12,7 @@ Laatst bijgewerkt: 7 december 2026 (laat: versies thema en plugin rechtgezet, ar
 - Thema: Energieverstand (bron in `wordpress/thema/`). Op de site draait versie 1.0.4 (sinds 7 december 2026), gelijk aan deze map. Ontwerp: https://claude.ai/artifact/1zkJY97fmXGLJGEMYR86AF
 - Plugins: Energieverstand – artikelen ophalen 1.5.0 (live sinds 7 december 2026) (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
 - Footer: "© 2026 energieverstand.nl. De informatie op deze site is algemeen en geen persoonlijk advies."
-- Contact op de site: info@energieverstand.nl (alias bij mijn.host). Geen naam, bedrijfsnaam, adres of KVK-nummer op de site: uitdrukkelijke wens van de eigenaar.
+- Contact op de site: info@energieverstand.nl (alias bij mijn.host; mail komt aan, getest 7 december 2026). Geen naam, bedrijfsnaam, adres of KVK-nummer op de site: uitdrukkelijke wens van de eigenaar.
 - WordPress-gebruiker heet naar buiten "Redactie". Auteurspagina's sturen door naar de homepage, de gebruikerslijst is dicht, geen gebruikers in de sitemap.
 - Na een wijziging op de site: cache van LiteSpeed legen (bovenbalk > Alles opschonen).
 
@@ -54,7 +54,6 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 
 ## Open
 
-- Testen of mail aan info@energieverstand.nl aankomt.
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
 - Na goedkeuring door Daisycon: aanmelden voor passende campagnes.
 - Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
