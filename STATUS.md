@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 7 december 2026 (middag, robot-code gelijkgetrokken met proudkids).
+Laatst bijgewerkt: 7 december 2026 (avond, robot-code gelijkgetrokken met proudkids).
 
 ## De site
 
@@ -65,7 +65,7 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Map `~/artikelrobot`: één kloon per site, deploy key per site (bij GitHub onder Settings > Deploy keys, met schrijfrecht), API-sleutels in `~/artikelrobot/.env`. Deze site gebruikt een eigen sleutel (`ANTHROPIC_API_KEY_ENERGIEVERSTAND`), zodat de kosten per site te zien zijn in console.anthropic.com.
 - Gestart door cron (tijden in UTC): nieuw artikel ma/wo/vr 11:22, bijwerken zo 12:07. Installeren of bijwerken: `bash <(curl -fsSL https://raw.githubusercontent.com/mdl86/proudkids-artikelen/main/tools/robot/installeer.sh)`; het script laat daarna de planning zien.
 - Met de hand: `~/artikelrobot/draai.sh energieverstand nieuw` (met `--proef` om niets te publiceren). Log: `~/artikelrobot/logs/energieverstand.log`.
-- De code van de robot (ook `daisycon.py`) is gelijk aan die in `mdl86/proudkids-artikelen`; wijzig hem in beide mappen. De Daisycon-sleutels en het log staan bij proudkids beschreven.
+- De code van de robot (ook `daisycon.py`) is gelijk aan die in `mdl86/proudkids-artikelen`; wijzig hem in beide mappen. De Daisycon-sleutels en het log staan bij proudkids beschreven. Sinds 7 december (avond) kan het script ook zelf links in bestaande artikelen zetten en zich aanmelden bij campagnes; hier staat dat uit (`daisycon_categorieen` leeg) tot de media is goedgekeurd. De nieuwe advertentieplekken (artikel, zijbalk, overzichten) zitten alleen in het proudkids-thema; overnemen als energieverstand campagnes heeft.
 - Sinds 7 december kan de robot ook: seizoenen (vijfde veld `piek: 8` in `ONDERWERPEN.md`, voorrang vanaf twee maanden vóór de piek), foto's van Pixabay (staat voor deze site uit: `foto_zoeken` is false), prijstabellen uit Daisycon-productfeeds via een `PRIJZEN.md` (deze site heeft er nog geen) en een wekelijks overzicht in de privé-repository `mdl86/sites-rapport`. Zie de STATUS van proudkids.
 - Kosten per artikel ruwweg 70.000 tokens in en 15.000 uit (orde van grootte enkele tientallen centen).
 
