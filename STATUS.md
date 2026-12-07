@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 7 december 2026 (avond, robot-code gelijkgetrokken met proudkids).
+Laatst bijgewerkt: 7 december 2026 (avond: thema 1.0.4 en plugin 1.5.0 live, foto's, privacy).
 
 ## De site
 
@@ -48,7 +48,7 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 ## Geld
 
 - Daisycon: de koppeling op de server werkt sinds 7 december 2026 (zie de STATUS van proudkids). Media "Energieverstand" (id 457574) is aangemeld en wordt op 7 december 2026 door Daisycon beoordeeld (kan een paar dagen duren). Daarna aanmelden voor campagnes die passen (thuisbatterij, laadpaal, energiecontract).
-- `tools/robot/daisycon.py` (draait vanuit de proudkids-kloon op de server, elke nacht 4:43 UTC) zet goedgekeurde campagnes vanzelf in `AFFILIATE.md`, tussen de daisycon-markeringen, en brede banners in `banners.json`. Plugin 1.2.0 en thema 1.0.2 in deze map tonen een banner uit `banners.json` boven "Zo werken wij" (zoals proudkids). Ze staan nog niet op de site: op 7 december was er in Chrome niet ingelogd op energieverstand.nl. Zolang `banners.json` leeg is, verandert er niets zichtbaars.
+- `tools/robot/daisycon.py` (draait vanuit de proudkids-kloon op de server, elke nacht 4:43 UTC) zet goedgekeurde campagnes vanzelf in `AFFILIATE.md`, tussen de daisycon-markeringen, en brede banners in `banners.json`. Plugin 1.5.0 en thema 1.0.4 (live sinds 7 december 2026, avond) tonen banners uit `banners.json` op dezelfde plekken als proudkids (homepage; in het artikel en zijbalk alleen in het proudkids-thema). Zolang `banners.json` leeg is, verandert er niets zichtbaars.
 - AdSense: gepland voor half januari 2027. Dan is een door Google gecertificeerde cookiemelding nodig; bij Complianz zit dat in een betaald pakket.
 
 ## Open
@@ -56,7 +56,6 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Testen of mail aan info@energieverstand.nl aankomt.
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
 - Na goedkeuring door Daisycon: aanmelden voor passende campagnes.
-- Plugin 1.2.0 en thema 1.0.2 uploaden (zip van `wordpress/plugin/` als map `energieverstand-ophalen`, van `wordpress/thema/` als map `energieverstand`), daarna LiteSpeed-cache legen.
 - Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
 
 ## De robot op de server
