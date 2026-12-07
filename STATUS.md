@@ -69,6 +69,10 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Sinds 7 december kan de robot ook: seizoenen (vijfde veld `piek: 8` in `ONDERWERPEN.md`, voorrang vanaf twee maanden vóór de piek), foto's van Pixabay (staat voor deze site uit: `foto_zoeken` is false), prijstabellen uit Daisycon-productfeeds via een `PRIJZEN.md` (deze site heeft er nog geen) en een wekelijks overzicht in de privé-repository `mdl86/sites-rapport`. Zie de STATUS van proudkids.
 - Kosten per artikel ruwweg 70.000 tokens in en 15.000 uit (orde van grootte enkele tientallen centen).
 
+## Privacy
+
+- 7 december 2026 (avond): thema 1.0.3 in deze map valt nooit meer terug op het WordPress-beheerdersadres (dat is privé); `[ev_email]` toont alleen een adres op @energieverstand.nl, anders info@energieverstand.nl. Nog niet geüpload (niet ingelogd), maar de live site toont al info@energieverstand.nl; scan van alle pagina's, feeds en wp-json/users: geen privé-adres gevonden. Uploaden bij de volgende keer inloggen.
+
 ## Onbekend
 
 - Wanneer Daisycon de media goedkeurt.
