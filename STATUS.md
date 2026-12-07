@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 7 december 2026.
+Laatst bijgewerkt: 7 december 2026 (ochtend, na Daisycon-koppeling).
 
 ## De site
 
@@ -46,14 +46,15 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 
 ## Geld
 
-- Affiliate: Daisycon (en later eventueel Awin en Impact) aanvragen bij ongeveer tien artikelen. Goedgekeurde links gaan in `AFFILIATE.md`.
+- Daisycon: media "Energieverstand" is aangemeld en wordt op 7 december 2026 door Daisycon beoordeeld (kan een paar dagen duren). Daarna aanmelden voor campagnes die passen (thuisbatterij, laadpaal, energiecontract).
+- `tools/robot/daisycon.py` (draait vanuit de proudkids-kloon op de server, elke nacht 4:43 UTC) zet goedgekeurde campagnes vanzelf in `AFFILIATE.md`, tussen de daisycon-markeringen, en brede banners in `banners.json`. Deze site toont nog geen banners: daarvoor moeten thema en plugin dezelfde aanpassing krijgen als proudkids (plugin 1.3.0, thema 1.0.2).
 - AdSense: gepland voor half januari 2027. Dan is een door Google gecertificeerde cookiemelding nodig; bij Complianz zit dat in een betaald pakket.
 
 ## Open
 
 - Testen of mail aan info@energieverstand.nl aankomt.
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
-- Daisycon-status doorgeven en links in `AFFILIATE.md` zetten.
+- Na goedkeuring door Daisycon: aanmelden voor passende campagnes, en beslissen of er een banner op de homepage komt.
 - Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
 
 ## De robot op de server
@@ -62,10 +63,10 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Map `~/artikelrobot`: één kloon per site, deploy key per site (bij GitHub onder Settings > Deploy keys, met schrijfrecht), API-sleutels in `~/artikelrobot/.env`. Deze site gebruikt een eigen sleutel (`ANTHROPIC_API_KEY_ENERGIEVERSTAND`), zodat de kosten per site te zien zijn in console.anthropic.com.
 - Gestart door cron (tijden in UTC): nieuw artikel ma/wo/vr 11:22, bijwerken zo 12:07. Installeren of bijwerken: `bash <(curl -fsSL https://raw.githubusercontent.com/mdl86/proudkids-artikelen/main/tools/robot/installeer.sh)`; het script laat daarna de planning zien.
 - Met de hand: `~/artikelrobot/draai.sh energieverstand nieuw` (met `--proef` om niets te publiceren). Log: `~/artikelrobot/logs/energieverstand.log`.
-- De code van de robot is gelijk aan die in `mdl86/proudkids-artikelen`; wijzig hem in beide mappen.
+- De code van de robot (ook `daisycon.py`) is gelijk aan die in `mdl86/proudkids-artikelen`; wijzig hem in beide mappen. De Daisycon-sleutels en het log staan bij proudkids beschreven.
 - Kosten per artikel ruwweg 70.000 tokens in en 15.000 uit (orde van grootte enkele tientallen centen).
 
 ## Onbekend
 
-- Of Daisycon al is aangevraagd of goedgekeurd.
+- Wanneer Daisycon de media goedkeurt.
 - De robot op de server, voor zover bekend: Hetzner-server ubuntu-4gb-fsn1-2, map `~/artikelrobot/energieverstand`, eigen sleutel `ANTHROPIC_API_KEY_ENERGIEVERSTAND` in `~/artikelrobot/.env`, cron (UTC) nieuw ma/wo/vr 11:22 en bijwerken zo 12:07, log in `~/artikelrobot/logs/energieverstand.log`. Laatste artikel door de robot: 4 december 2026. Vanaf hier niet te controleren: of de cron-regels er nog zo staan (`crontab -l | grep artikelrobot`) en of de eigen sleutel echt in `.env` staat (anders valt hij terug op de algemene `ANTHROPIC_API_KEY`; te zien in console.anthropic.com).
