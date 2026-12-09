@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 7 december 2026 (laat: versies thema en plugin rechtgezet, artikel van 7 december in de lijst).
+Laatst bijgewerkt: 9 december 2026 (robot: mislukte runs staan voortaan in het logboek, run van 9 december zonder artikel; geen aparte terugleverkosten-tabel).
 
 ## De site
 
@@ -24,7 +24,7 @@ Laatst bijgewerkt: 7 december 2026 (laat: versies thema en plugin rechtgezet, ar
 
 ## Hoe artikelen op de site komen
 
-1. De artikelrobot `tools/robot/robot.py` draait op de eigen server van de eigenaar en schrijft maandag, woensdag en vrijdag rond 12:00 één artikel. Hij werkt met de Claude-API (eigen API-sleutel, apart afgerekend): Haiku zoekt bronnen, Sonnet schrijft, een tweede Sonnet controleert. Instellingen in `tools/robot/robot.json`, opdracht voor de controleur in `tools/robot/controle.md`, verslag per run in `tools/robot/logboek.txt`. Daarnaast werkt hij wekelijks artikelen bij die ouder zijn dan 90 dagen.
+1. De artikelrobot `tools/robot/robot.py` draait op de eigen server van de eigenaar en schrijft maandag, woensdag en vrijdag rond 12:00 één artikel. Hij werkt met de Claude-API (eigen API-sleutel, apart afgerekend): Haiku zoekt bronnen, Sonnet schrijft, een tweede Sonnet controleert. Instellingen in `tools/robot/robot.json`, opdracht voor de controleur in `tools/robot/controle.md`, verslag per run in `tools/robot/logboek.txt`. Mislukt een run, dan staat de reden daar sinds 9 december 2026 ook in (regel met `mislukt`, commit `Robot: mislukt (<slug>)`); het weekoverzicht neemt die regels mee. Daarnaast werkt hij wekelijks artikelen bij die ouder zijn dan 90 dagen.
 2. De robot zet het artikel als `artikelen/<slug>.json` in deze map, werkt `index.json` bij en pusht naar `main`.
 3. De plugin op de site haalt elk uur nieuwe en bijgewerkte artikelen op, en direct na een push via `.github/workflows/site-seintje.yml`. Onder Gereedschap > Artikelen ophalen staat het laatste resultaat.
 
@@ -63,6 +63,8 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
 - Na goedkeuring door Daisycon: aanmelden voor passende campagnes.
 - Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
+- Nakijken na de run van vrijdag 11 december 2026 (11:22 UTC): staat er een artikel `buurtbatterij`, of een regel `mislukt` met de reden in het logboek? Zie "De robot op de server".
+- Geen aparte dataset voor terugleverkosten (besloten 9 december 2026). Bij het ophalen van de tarieven bleek dat minstens zeven sites al een tabel "terugleverkosten 2027 per leverancier" bijhouden (onder meer keuze.nl, energievergelijk.nl, e-wndr.nl en zonnesaldo.nl, deels met een controledatum per regel) en dat vergelijkers en Zonneplan ook de vraag "zonder terugleverkosten" al bedienen. De robot schrijft de gewone artikelen (nr. 8 en 19 op de lijst). De subsidiezoeker per provincie en gemeente (nr. 7) eerst op dezelfde manier natrekken, met de zoekresultaten van die dag, voordat er iets gebouwd wordt. Het volledige plan staat in de STATUS van proudkids onder "Open".
 
 ## De robot op de server
 
@@ -71,8 +73,11 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Gestart door cron (tijden in UTC): nieuw artikel ma/wo/vr 11:22, bijwerken zo 12:07. Installeren of bijwerken: `bash <(curl -fsSL https://raw.githubusercontent.com/mdl86/proudkids-artikelen/main/tools/robot/installeer.sh)`; het script laat daarna de planning zien.
 - Met de hand: `~/artikelrobot/draai.sh energieverstand nieuw` (met `--proef` om niets te publiceren). Log: `~/artikelrobot/logs/energieverstand.log`.
 - De code van de robot (ook `daisycon.py`) is gelijk aan die in `mdl86/proudkids-artikelen`; wijzig hem in beide mappen. De Daisycon-sleutels en het log staan bij proudkids beschreven. Sinds 7 december (avond) kan het script ook zelf links in bestaande artikelen zetten en zich aanmelden bij campagnes; hier staat dat uit (`daisycon_categorieen` leeg) tot de media is goedgekeurd. De nieuwe advertentieplekken (artikel, zijbalk, overzichten) zitten alleen in het proudkids-thema; overnemen als energieverstand campagnes heeft.
-- Sinds 7 december kan de robot ook: seizoenen (vijfde veld `piek: 8` in `ONDERWERPEN.md`, voorrang vanaf twee maanden vóór de piek), foto's van Pixabay (staat voor deze site uit: `foto_zoeken` is false), prijstabellen uit Daisycon-productfeeds via een `PRIJZEN.md` (deze site heeft er nog geen) en een wekelijks overzicht in de privé-repository `mdl86/sites-rapport`. Zie de STATUS van proudkids.
+- Sinds 7 december kan de robot ook: seizoenen (vijfde veld `piek: 8` in `ONDERWERPEN.md`, voorrang vanaf twee maanden vóór de piek), foto's van Pixabay (staat ook voor deze site aan: `foto_zoeken` is true in `robot.json`), prijstabellen uit Daisycon-productfeeds via een `PRIJZEN.md` (deze site heeft er nog geen) en een wekelijks overzicht in de privé-repository `mdl86/sites-rapport`. Zie de STATUS van proudkids.
 - Kosten per artikel ruwweg 70.000 tokens in en 15.000 uit (orde van grootte enkele tientallen centen).
+- 9 december 2026: de run van 11:22 UTC plaatste alleen een foto (bij `beste-thuisbatterij-met-stekker`) en geen artikel. Aan de beurt was onderwerp 6, `buurtbatterij`. De reden stond nergens op GitHub: een mislukte run schreef tot dan toe alleen naar het serverlog, en dat is vanuit een gesprek niet te lezen. Waarschijnlijke oorzaak (niet bewezen): te weinig leesbare bronnen. De officiële bronnen over dit onderwerp zijn vooral pdf-rapporten (Rijksoverheid, RVO, Enexis) en de robot leest geen pdf's; onder de vier bronnen stopt hij. De fotostap vlak ervoor werkte wel, dus de sleutel en de server deden het.
+- Aangepast in `robot.py` op 9 december 2026 (gelijk in beide mappen): (1) een mislukte run of onverwachte fout komt met de reden in `logboek.txt` en wordt gepusht; sleutels worden uit de melding gehaald; (2) bij het zoeken vraagt de robot 8 tot 10 gewone webpagina's, slaat pdf's en andere downloads over en haalt adressen op tot er genoeg bronnen zijn (hooguit `max_bronnen`); (3) zijn het er dan nog minder dan vier, dan volgt één tweede zoekronde met andere adressen. Getest in een zandbak met nagebootste API en nagebootst internet (vier gevallen: vooral pdf's, te weinig bronnen, API-fout, gewone geslaagde run), niet met de echte API.
+- Een onderwerp dat twee keer mislukt, slaat de robot daarna over (teller in `~/.artikelrobot-staat.json` op de server). `buurtbatterij` staat na 9 december vermoedelijk op 1; de run van vrijdag 11 december is de tweede poging.
 
 ## Privacy
 
