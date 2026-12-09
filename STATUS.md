@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 9 december 2026 (robot: mislukte runs staan voortaan in het logboek, run van 9 december zonder artikel; geen aparte terugleverkosten-tabel).
+Laatst bijgewerkt: 9 december 2026, avond (buurtbatterij met de hand geplaatst; robot leest nu pdf's en probeert bij een mislukt onderwerp het volgende).
 
 ## De site
 
@@ -43,6 +43,7 @@ Reserve: de geplande taak "Energieverstand – nieuw artikel" in Claude (in de c
 | 2 dec 2026 | thuisbatterij-capaciteit |
 | 4 dec 2026 | btw-terugvragen-thuisbatterij |
 | 7 dec 2026 | beste-thuisbatterij-met-stekker |
+| 9 dec 2026 | buurtbatterij (met de hand na mislukte robotrun, 9 bronnen, aparte controleur; foto volgt via de robot) |
 
 De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De robot werkt ze dus niet bij.
 
@@ -63,7 +64,7 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
 - Na goedkeuring door Daisycon: aanmelden voor passende campagnes.
 - Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
-- Nakijken na de run van vrijdag 11 december 2026 (11:22 UTC): staat er een artikel `buurtbatterij`, of een regel `mislukt` met de reden in het logboek? Zie "De robot op de server".
+- Nakijken na de run van vrijdag 11 december 2026 (11:22 UTC): staat er een nieuw artikel (volgens de lijst `subsidie-thuisbatterij-provincie-gemeente`), en heeft `buurtbatterij` een foto? Staat er `mislukt` in het logboek, dan heeft de robot in dezelfde run het volgende onderwerp geprobeerd.
 - Geen aparte dataset voor terugleverkosten (besloten 9 december 2026). Bij het ophalen van de tarieven bleek dat minstens zeven sites al een tabel "terugleverkosten 2027 per leverancier" bijhouden (onder meer keuze.nl, energievergelijk.nl, e-wndr.nl en zonnesaldo.nl, deels met een controledatum per regel) en dat vergelijkers en Zonneplan ook de vraag "zonder terugleverkosten" al bedienen. De robot schrijft de gewone artikelen (nr. 8 en 19 op de lijst). De subsidiezoeker per provincie en gemeente (nr. 7) eerst op dezelfde manier natrekken, met de zoekresultaten van die dag, voordat er iets gebouwd wordt. Het volledige plan staat in de STATUS van proudkids onder "Open".
 
 ## De robot op de server
@@ -77,7 +78,8 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Kosten per artikel ruwweg 70.000 tokens in en 15.000 uit (orde van grootte enkele tientallen centen).
 - 9 december 2026: de run van 11:22 UTC plaatste alleen een foto (bij `beste-thuisbatterij-met-stekker`) en geen artikel. Aan de beurt was onderwerp 6, `buurtbatterij`. De reden stond nergens op GitHub: een mislukte run schreef tot dan toe alleen naar het serverlog, en dat is vanuit een gesprek niet te lezen. Waarschijnlijke oorzaak (niet bewezen): te weinig leesbare bronnen. De officiële bronnen over dit onderwerp zijn vooral pdf-rapporten (Rijksoverheid, RVO, Enexis) en de robot leest geen pdf's; onder de vier bronnen stopt hij. De fotostap vlak ervoor werkte wel, dus de sleutel en de server deden het.
 - Aangepast in `robot.py` op 9 december 2026 (gelijk in beide mappen): (1) een mislukte run of onverwachte fout komt met de reden in `logboek.txt` en wordt gepusht; sleutels worden uit de melding gehaald; (2) bij het zoeken vraagt de robot 8 tot 10 gewone webpagina's, slaat pdf's en andere downloads over en haalt adressen op tot er genoeg bronnen zijn (hooguit `max_bronnen`); (3) zijn het er dan nog minder dan vier, dan volgt één tweede zoekronde met andere adressen. Getest in een zandbak met nagebootste API en nagebootst internet (vier gevallen: vooral pdf's, te weinig bronnen, API-fout, gewone geslaagde run), niet met de echte API.
-- Een onderwerp dat twee keer mislukt, slaat de robot daarna over (teller in `~/.artikelrobot-staat.json` op de server). `buurtbatterij` staat na 9 december vermoedelijk op 1; de run van vrijdag 11 december is de tweede poging.
+- Een onderwerp dat twee keer mislukt, slaat de robot daarna over (teller in `~/.artikelrobot-staat.json` op de server). `buurtbatterij` is op 9 december 2026 (avond) met de hand geschreven en geplaatst, dus de teller doet er niet meer toe.
+- Aangepast in `robot.py` op 9 december 2026, avond (gelijk in beide mappen; geldt vanzelf, want `draai.sh` haalt eerst de nieuwste code op): (1) de robot leest nu ook pdf's (officiële rapporten staan vaak alleen als pdf online); `pypdf` installeert hij zelf in zijn venv als het ontbreekt, en `installeer.sh` neemt het mee; (2) mislukt een nieuw onderwerp (te weinig bronnen, keuring niet gehaald), dan probeert dezelfde run het volgende onderwerp, hooguit 3 (`onderwerpen_per_run` in `robot.json`, standaard 3). Elke mislukte poging staat in het logboek. Zo komt er op een schrijfdag altijd een artikel bij, tenzij drie onderwerpen achter elkaar mislukken. Lokaal getest met een nagemaakte pdf en drie onderwerpen.
 
 ## Privacy
 
