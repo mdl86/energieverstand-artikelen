@@ -59,6 +59,12 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Advies: nog niet bouwen. In maart/april 2027 in Search Console en Daisycon kijken of energieverstand werkt; zo ja, dan private lease met dezelfde robot. Hosting regelt de eigenaar zelf (Starter-pakket bij mijn.host is vol). Afgesproken: sites blijven bij mijn.host (beheer, back-ups en mail geregeld), de robot op Hetzner; bij de volgende site ophogen naar Advance (10 sites), niet Basic.
 - Volledige analyse: Google Doc "Nieuwe sites - analyse uitvaart en private lease (7 december 2026)" in de Google Drive van de eigenaar.
 
+## Vangnet (sinds 9 december 2026)
+
+- Afspraak met de eigenaar: elke maandag, woensdag en vrijdag een nieuw artikel op beide sites.
+- Geplande taak in Claude (cloud, computer hoeft niet aan): "Vangnet artikelen energieverstand en proudkids (ma/wo/vr)", om 15:43 Amsterdamse tijd. Kijkt of er die dag een nieuw bestand in `artikelen/` is gekomen. Zo niet, dan schrijft hij er zelf één volgens REDACTIE.md (met aparte controleur), zet "vangnet" in het logboek en een regel onder Open, en stuurt een pushmelding met de reden. Alles goed: geen melding.
+- Geen dubbele artikelen: hij draait ruim drie uur na de robot en schrijft alleen als er die dag geen nieuw artikel is. Niet verwarren met de oude, uitgeschakelde reservetaak "Energieverstand – nieuw artikel" (die blijft uit).
+
 ## Open
 
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
