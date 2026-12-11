@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 9 december 2026, avond (buurtbatterij met de hand geplaatst; robot leest nu pdf's en probeert bij een mislukt onderwerp het volgende).
+Laatst bijgewerkt: 11 december 2026 (run van 11:22 UTC goed: foto bij buurtbatterij en nieuw artikel subsidie-thuisbatterij-provincie-gemeente; daarvoor 9 december avond: buurtbatterij met de hand geplaatst, robot leest nu pdf's).
 
 ## De site
 
@@ -43,7 +43,8 @@ Reserve: de geplande taak "Energieverstand – nieuw artikel" in Claude (in de c
 | 2 dec 2026 | thuisbatterij-capaciteit |
 | 4 dec 2026 | btw-terugvragen-thuisbatterij |
 | 7 dec 2026 | beste-thuisbatterij-met-stekker |
-| 9 dec 2026 | buurtbatterij (met de hand na mislukte robotrun, 9 bronnen, aparte controleur; foto volgt via de robot) |
+| 9 dec 2026 | buurtbatterij (met de hand na mislukte robotrun, 9 bronnen, aparte controleur; foto door de robot op 11 dec) |
+| 11 dec 2026 | subsidie-thuisbatterij-provincie-gemeente (robot, 7 bronnen, goedgekeurd na verbetering) |
 
 De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De robot werkt ze dus niet bij.
 
@@ -71,7 +72,6 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
 - Na goedkeuring door Daisycon: aanmelden voor passende campagnes.
 - Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
-- Nakijken na de run van vrijdag 11 december 2026 (11:22 UTC): staat er een nieuw artikel (volgens de lijst `subsidie-thuisbatterij-provincie-gemeente`), en heeft `buurtbatterij` een foto? Staat er `mislukt` in het logboek, dan heeft de robot in dezelfde run het volgende onderwerp geprobeerd.
 - Geen aparte dataset voor terugleverkosten (besloten 9 december 2026). Bij het ophalen van de tarieven bleek dat minstens zeven sites al een tabel "terugleverkosten 2027 per leverancier" bijhouden (onder meer keuze.nl, energievergelijk.nl, e-wndr.nl en zonnesaldo.nl, deels met een controledatum per regel) en dat vergelijkers en Zonneplan ook de vraag "zonder terugleverkosten" al bedienen. De robot schrijft de gewone artikelen (nr. 8 en 19 op de lijst). De subsidiezoeker per provincie en gemeente (nr. 7) eerst op dezelfde manier natrekken, met de zoekresultaten van die dag, voordat er iets gebouwd wordt. Het volledige plan staat in de STATUS van proudkids onder "Open".
 
 ## De robot op de server
