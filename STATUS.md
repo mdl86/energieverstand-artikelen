@@ -7,7 +7,7 @@ Laatst bijgewerkt: 14 december 2026 (weekmail, Analytics in het weekoverzicht, D
 ## De site
 
 - Adres: https://energieverstand.nl. Nederlandstalige uitlegsite over energie in huis: thuisbatterij, stekkerbatterij, laadpaal, regels en geld.
-- Hosting en domein: mijn.host, Starter-pakket (gedeeld met zwolsblond.nl). Domein geregistreerd op 29 november 2026.
+- Hosting en domein: mijn.host, Starter-pakket (gedeeld met andere sites van de eigenaar). Domein geregistreerd op 29 november 2026.
 - WordPress, sitetaal Nederlands, tijdzone Amsterdam, adressen in de vorm `/titel/`.
 - Thema: Energieverstand (bron in `wordpress/thema/`). Op de site draait versie 1.0.5 (sinds 14 december 2026: advertentieplekken onder het artikel, in de zijbalk, op overzichtspagina's en als rij op de homepage, net als proudkids), gelijk aan deze map. Ontwerp: https://claude.ai/artifact/1zkJY97fmXGLJGEMYR86AF
 - Plugins: Energieverstand – artikelen ophalen 1.6.2 (live sinds 14 december 2026; weekmail, plus een proefmailformulier onder Gereedschap > Artikelen ophalen dat ook opgemaakte HTML verstuurt) (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.

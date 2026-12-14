@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Energieverstand – artikelen ophalen
  * Description: Houdt de beheerder buiten beeld (geen auteurspagina, geen gebruikerslijst) en haalt nieuwe artikelen op uit de GitHub-map mdl86/energieverstand-artikelen en plaatst ze. Leest alleen uit die ene map en laat alleen artikeltekst door.
- * Version: 1.6.2
+ * Version: 1.6.3
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -301,13 +301,14 @@ function ev_rapport_ontvangen( WP_REST_Request $verzoek ) {
 	if ( strlen( $token ) < 30 || strlen( $html ) > 200000 || strlen( $tekst ) > 100000 ) {
 		return new WP_Error( 'ev_rapport', 'ongeldig', array( 'status' => 400 ) );
 	}
-	$pogingen = (int) get_transient( 'ev_rapport_pogingen' );
-	if ( $pogingen >= 10 ) {
+	// Alleen foute pogingen tellen mee, zodat niemand met nep-verzoeken de echte weekmail kan blokkeren.
+	$fout = (int) get_transient( 'ev_rapport_fout' );
+	if ( $fout >= 20 ) {
 		return new WP_Error( 'ev_rapport', 'te vaak geprobeerd', array( 'status' => 429 ) );
 	}
-	set_transient( 'ev_rapport_pogingen', $pogingen + 1, HOUR_IN_SECONDS );
 	$sleutel = ev_ophalen_json( 'rapport-sleutel.json' );
 	if ( ! $sleutel || empty( $sleutel['sha256'] ) || ! hash_equals( (string) $sleutel['sha256'], hash( 'sha256', $token ) ) ) {
+		set_transient( 'ev_rapport_fout', $fout + 1, 10 * MINUTE_IN_SECONDS );
 		return new WP_Error( 'ev_rapport', 'sleutel klopt niet', array( 'status' => 403 ) );
 	}
 	if ( get_transient( 'ev_rapport_verstuurd' ) ) {
