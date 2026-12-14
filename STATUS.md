@@ -10,7 +10,7 @@ Laatst bijgewerkt: 14 december 2026 (weekmail, Analytics in het weekoverzicht, D
 - Hosting en domein: mijn.host, Starter-pakket (gedeeld met zwolsblond.nl). Domein geregistreerd op 29 november 2026.
 - WordPress, sitetaal Nederlands, tijdzone Amsterdam, adressen in de vorm `/titel/`.
 - Thema: Energieverstand (bron in `wordpress/thema/`). Op de site draait versie 1.0.5 (sinds 14 december 2026: advertentieplekken onder het artikel, in de zijbalk, op overzichtspagina's en als rij op de homepage, net als proudkids), gelijk aan deze map. Ontwerp: https://claude.ai/artifact/1zkJY97fmXGLJGEMYR86AF
-- Plugins: Energieverstand – artikelen ophalen 1.6.1 (live sinds 14 december 2026; weekmail, plus een proefmailformulier onder Gereedschap > Artikelen ophalen) (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
+- Plugins: Energieverstand – artikelen ophalen 1.6.2 (live sinds 14 december 2026; weekmail, plus een proefmailformulier onder Gereedschap > Artikelen ophalen dat ook opgemaakte HTML verstuurt) (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
 - Footer: "© 2026 energieverstand.nl. De informatie op deze site is algemeen en geen persoonlijk advies."
 - Contact op de site: info@energieverstand.nl (alias bij mijn.host; mail komt aan, getest 7 december 2026). Geen naam, bedrijfsnaam, adres of KVK-nummer op de site: uitdrukkelijke wens van de eigenaar.
 - WordPress-gebruiker heet naar buiten "Redactie". Auteurspagina's sturen door naar de homepage, de gebruikerslijst is dicht, geen gebruikers in de sitemap.
@@ -73,6 +73,7 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Ontvangers staan alleen in WordPress van energieverstand.nl (Gereedschap > Artikelen ophalen > Weekmail), niet in GitHub. Daar staat ook wanneer de laatste weekmail ging.
 - Beveiliging: de server maakt zelf een geheime sleutel (`~/artikelrobot/rapport-token`, alleen op de server); alleen de SHA-256-hash staat in `rapport-sleutel.json` in de map van energieverstand (wordt 's nachts door `daisycon.py bijwerken` gepusht). De plugin vergelijkt de hash; hooguit één mail per 5 dagen, hooguit 10 pogingen per uur.
 - Robotgebruiker `artikelrobot-rapport@…` is in Google Analytics van beide sites Kijker (14 december 2026); Google Analytics Data API staat aan in het Cloud-project "Sites rapport".
+- Opmaak van de weekmail: `tools/robot/weekmail.py` (per site een kaart in de huisstijl, vier grote cijfers met pijl t.o.v. vorige week, nieuwe artikelen, meest gelezen, zoekwoorden, 'Verder'; bovenaan een groene of gele statusregel). De eigenaar vond de eerste platte versie onleesbaar; deze opmaak is op 14 december 2026 als proefmail gestuurd. Lukt de opmaak niet, dan valt `daisycon.py` terug op de eenvoudige versie.
 - Eerste weekmail: maandag 21 december 2026. Nakijken: kwam hij aan, staan de bezoekers erin?
 
 ## Open
