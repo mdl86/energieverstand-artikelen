@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Energieverstand – artikelen ophalen
  * Description: Houdt de beheerder buiten beeld (geen auteurspagina, geen gebruikerslijst) en haalt nieuwe artikelen op uit de GitHub-map mdl86/energieverstand-artikelen en plaatst ze. Leest alleen uit die ene map en laat alleen artikeltekst door.
- * Version: 1.6.1
+ * Version: 1.6.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -346,10 +346,14 @@ add_action( 'admin_menu', function () {
 		$ev_proef = '';
 		if ( isset( $_POST['ev_proef_aan'], $_POST['ev_proef_tekst'] ) && check_admin_referer( 'ev_rapport_proef' ) ) {
 			$aan   = sanitize_email( wp_unslash( $_POST['ev_proef_aan'] ) );
-			$tekst = sanitize_textarea_field( wp_unslash( $_POST['ev_proef_tekst'] ) );
-			if ( is_email( $aan ) && '' !== trim( $tekst ) ) {
+			$ruw   = trim( (string) wp_unslash( $_POST['ev_proef_tekst'] ) );
+			$tekst = sanitize_textarea_field( $ruw );
+			if ( is_email( $aan ) && '' !== $tekst ) {
 				$domein   = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
-				$html     = '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#222;max-width:720px">' . nl2br( esc_html( $tekst ) ) . '</div>';
+				// Begint de tekst met een HTML-tag, dan wordt hij (gefilterd, net als de weekmail) als opgemaakte mail verstuurd.
+				$html     = 0 === strpos( $ruw, '<' )
+					? wp_kses_post( $ruw )
+					: '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#222;max-width:720px">' . nl2br( esc_html( $tekst ) ) . '</div>';
 				$gelukt   = wp_mail( $aan, 'Weekoverzicht (proef)', $html, array( 'Content-Type: text/html; charset=UTF-8', 'From: Redactie <info@' . $domein . '>' ) );
 				$ev_proef = $gelukt ? 'Proefmail verstuurd naar ' . $aan . '.' : 'Versturen mislukt (wp_mail gaf een fout).';
 			} else {
