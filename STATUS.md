@@ -16,6 +16,12 @@ Laatst bijgewerkt: 14 december 2026 (weekmail, Analytics in het weekoverzicht, D
 - WordPress-gebruiker heet naar buiten "Redactie". Auteurspagina's sturen door naar de homepage, de gebruikerslijst is dicht, geen gebruikers in de sitemap.
 - Na een wijziging op de site: cache van LiteSpeed legen (bovenbalk > Alles opschonen).
 
+
+## Scheiding van ander werk (sinds 14 december 2026)
+
+- Wens van de eigenaar: niets van deze sites mag zijn andere bedrijf, andere sites, servers of Shopify raken, en andersom. De robot draait op een eigen server (ubuntu-4gb-fsn1-2); het andere werk heeft een eigen server. De Google Cloud-gebruiker voor de rapporten heeft alleen leesrecht op deze twee sites.
+- De geplande taken (vangnet en mail ma/wo/vr) hebben in hun opdracht een harde regel: alleen git met deze twee repositories, WebFetch, WebSearch en de Agent-tool; nooit Shopify, Google Drive/Docs/Sheets/Slides, Claude Docs, Ubersuggest, SlickTrip, Spotify of Popi. De koppelingen zelf zijn per taak niet uit te zetten (ze volgen de accountinstellingen), dus deze regel is de afscherming. Nieuwe taken voor deze sites krijgen dezelfde regel.
+
 ## Zoekmachines
 
 - Search Console-cijfers staan sinds 7 december 2026 in het weekoverzicht (privé-repository `mdl86/sites-rapport`): de robotgebruiker `artikelrobot-rapport@primeval-camera-517013-k3.iam.gserviceaccount.com` heeft hier rechten "Beperkt".
@@ -71,7 +77,7 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 
 - Elke maandag maakt `daisycon.py rapport` (cron 6:13 UTC, op de server vanuit de proudkids-kloon) het weekoverzicht van beide sites, nu ook met bezoekers uit Google Analytics (GA4 Data API; property-id's als `ga4_property` in elk `robot.json`; telt alleen bezoekers die cookies accepteren). Om 8:00 Amsterdamse tijd biedt de server het aan bij energieverstand.nl (`POST /wp-json/energieverstand/v1/rapport`, plugin 1.6.0), die het met wp_mail verstuurt vanaf info@energieverstand.nl.
 - Ontvangers staan alleen in WordPress van energieverstand.nl (Gereedschap > Artikelen ophalen > Weekmail), niet in GitHub. Daar staat ook wanneer de laatste weekmail ging.
-- Beveiliging: de server maakt zelf een geheime sleutel (`~/artikelrobot/rapport-token`, alleen op de server); alleen de SHA-256-hash staat in `rapport-sleutel.json` in de map van energieverstand (wordt 's nachts door `daisycon.py bijwerken` gepusht). De plugin vergelijkt de hash; hooguit één mail per 5 dagen, hooguit 10 pogingen per uur.
+- Beveiliging: de server maakt zelf een geheime sleutel (`~/artikelrobot/rapport-token`, alleen op de server); alleen de SHA-256-hash staat in `rapport-sleutel.json` in de map van energieverstand (wordt 's nachts door `daisycon.py bijwerken` gepusht). De plugin vergelijkt de hash; hooguit één mail per 5 dagen; alleen foute sleutelpogingen tellen mee voor de blokkade (max. 20 per 10 minuten, plugin 1.6.3), dus de echte maandagmail kan niet geblokkeerd worden.
 - Robotgebruiker `artikelrobot-rapport@…` is in Google Analytics van beide sites Kijker (14 december 2026); Google Analytics Data API staat aan in het Cloud-project "Sites rapport".
 - Opmaak van de weekmail: `tools/robot/weekmail.py` (per site een kaart in de huisstijl, vier grote cijfers met pijl t.o.v. vorige week, nieuwe artikelen, meest gelezen, zoekwoorden, 'Verder'; bovenaan een groene of gele statusregel). De eigenaar vond de eerste platte versie onleesbaar; deze opmaak is op 14 december 2026 als proefmail gestuurd. Lukt de opmaak niet, dan valt `daisycon.py` terug op de eenvoudige versie.
 - Eerste weekmail: maandag 21 december 2026. Nakijken: kwam hij aan, staan de bezoekers erin?
