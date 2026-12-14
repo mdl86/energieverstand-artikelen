@@ -93,7 +93,7 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 
 ## De robot op de server
 
-- Hetzner-server van de eigenaar (naam ubuntu-4gb-fsn1-2; de eigenaar logt in met ssh vanaf zijn MacBook, in de terminal van VS Code). Let op: hij heeft ook een tweede server (iq-ads-agent) voor ander werk.
+- Hetzner-server van de eigenaar (naam ubuntu-4gb-fsn1-2; de eigenaar logt in met ssh vanaf zijn MacBook, in de terminal van VS Code). Ander werk van de eigenaar draait op een aparte server.
 - Map `~/artikelrobot`: één kloon per site, deploy key per site (bij GitHub onder Settings > Deploy keys, met schrijfrecht), API-sleutels in `~/artikelrobot/.env`. Deze site gebruikt een eigen sleutel (`ANTHROPIC_API_KEY_ENERGIEVERSTAND`), zodat de kosten per site te zien zijn in console.anthropic.com.
 - Gestart door cron (tijden in UTC): nieuw artikel ma/wo/vr 11:22, bijwerken zo 12:07. Installeren of bijwerken: `bash <(curl -fsSL https://raw.githubusercontent.com/mdl86/proudkids-artikelen/main/tools/robot/installeer.sh)`; het script laat daarna de planning zien.
 - Met de hand: `~/artikelrobot/draai.sh energieverstand nieuw` (met `--proef` om niets te publiceren). Log: `~/artikelrobot/logs/energieverstand.log`.
