@@ -6,6 +6,8 @@ Formaat: aanbieder | netwerk | link | waarvoor (bijvoorbeeld: thuisbatterij, laa
 De regels tussen de daisycon-markeringen hieronder worden elke nacht automatisch bijgewerkt door `tools/robot/daisycon.py`: alleen campagnes waarvoor deze site bij Daisycon is goedgekeurd. Staat er niets tussen, dan komen er geen affiliatelinks in artikelen. Zet links van andere netwerken onder de markeringen.
 
 <!-- daisycon: begin (automatisch bijgewerkt, niet met de hand wijzigen) -->
+Daisycon: Energievergelijker NL | Daisycon | https://ds1.nl/c/?si=13017&li=1846070&wi=457574&ws=artikel | winkel: vergelijkers.daisycon.com
+energiedirect | Daisycon | https://lt45.net/c/?si=924&li=1780254&wi=457574&ws=artikel | winkel: www.energiedirect.nl
 <!-- daisycon: eind -->
 
 ## Voorwaarden van adverteerders (geaccepteerd 14 december 2026)

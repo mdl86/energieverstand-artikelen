@@ -34,7 +34,16 @@
     "NL",
     "BE"
   ],
-  "daisycon_banner_voorkeur": [],
+  "daisycon_banner_voorkeur": [
+    {
+      "id": 1825929,
+      "waarom": "energiedirect 300x250 'Kies het contract dat bij je past' (geen actiebanner)"
+    },
+    {
+      "id": 1780254,
+      "waarom": "energiedirect 970x250 vast energiecontract (geen Black Friday)"
+    }
+  ],
   "daisycon_categorieen": [
     42,
     48
