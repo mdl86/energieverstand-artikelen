@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Energieverstand – artikelen ophalen
  * Description: Houdt de beheerder buiten beeld (geen auteurspagina, geen gebruikerslijst) en haalt nieuwe artikelen op uit de GitHub-map mdl86/energieverstand-artikelen en plaatst ze. Leest alleen uit die ene map en laat alleen artikeltekst door.
- * Version: 1.5.0
+ * Version: 1.6.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -281,12 +281,71 @@ function ev_ophalen_beeld( $post_id, $url, $alt ) {
 	return '';
 }
 
+/* ---------- Weekmail: de server biedt het weekoverzicht aan, de site mailt het ---------- */
+
+// De server bewaart een geheime sleutel; alleen de SHA-256-hash staat in de openbare map (rapport-sleutel.json).
+// De ontvangers staan alleen in WordPress (Gereedschap > Artikelen ophalen), nooit in GitHub.
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'energieverstand/v1', '/rapport', array(
+		'methods'             => 'POST',
+		'permission_callback' => '__return_true',
+		'callback'            => 'ev_rapport_ontvangen',
+	) );
+} );
+
+function ev_rapport_ontvangen( WP_REST_Request $verzoek ) {
+	$token = (string) $verzoek->get_param( 'token' );
+	$html  = (string) $verzoek->get_param( 'html' );
+	$tekst = (string) $verzoek->get_param( 'tekst' );
+	$titel = sanitize_text_field( (string) $verzoek->get_param( 'onderwerp' ) );
+	if ( strlen( $token ) < 30 || strlen( $html ) > 200000 || strlen( $tekst ) > 100000 ) {
+		return new WP_Error( 'ev_rapport', 'ongeldig', array( 'status' => 400 ) );
+	}
+	$pogingen = (int) get_transient( 'ev_rapport_pogingen' );
+	if ( $pogingen >= 10 ) {
+		return new WP_Error( 'ev_rapport', 'te vaak geprobeerd', array( 'status' => 429 ) );
+	}
+	set_transient( 'ev_rapport_pogingen', $pogingen + 1, HOUR_IN_SECONDS );
+	$sleutel = ev_ophalen_json( 'rapport-sleutel.json' );
+	if ( ! $sleutel || empty( $sleutel['sha256'] ) || ! hash_equals( (string) $sleutel['sha256'], hash( 'sha256', $token ) ) ) {
+		return new WP_Error( 'ev_rapport', 'sleutel klopt niet', array( 'status' => 403 ) );
+	}
+	if ( get_transient( 'ev_rapport_verstuurd' ) ) {
+		return array( 'status' => 'deze week al verstuurd' );
+	}
+	$ontvangers = array_filter( array_map( 'sanitize_email', array_map( 'trim', explode( ',', (string) get_option( 'ev_rapport_ontvangers', '' ) ) ) ), 'is_email' );
+	if ( ! $ontvangers ) {
+		update_option( 'ev_rapport_laatst', array( 'tijd' => time(), 'uitkomst' => 'geen ontvangers ingesteld' ), false );
+		return new WP_Error( 'ev_rapport', 'geen ontvangers ingesteld', array( 'status' => 409 ) );
+	}
+	$domein  = wp_parse_url( home_url(), PHP_URL_HOST );
+	$koppen  = array(
+		'Content-Type: text/html; charset=UTF-8',
+		'From: Redactie <info@' . preg_replace( '/^www\./', '', $domein ) . '>',
+	);
+	$inhoud  = wp_kses_post( $html );
+	$gelukt  = true;
+	foreach ( $ontvangers as $adres ) {
+		$gelukt = wp_mail( $adres, $titel ? $titel : 'Weekoverzicht', $inhoud, $koppen ) && $gelukt;
+	}
+	update_option( 'ev_rapport_laatst', array( 'tijd' => time(), 'uitkomst' => $gelukt ? 'verstuurd naar ' . count( $ontvangers ) . ' ontvanger(s)' : 'versturen mislukt' ), false );
+	if ( ! $gelukt ) {
+		return new WP_Error( 'ev_rapport', 'versturen mislukt', array( 'status' => 500 ) );
+	}
+	set_transient( 'ev_rapport_verstuurd', 1, 5 * DAY_IN_SECONDS );
+	return array( 'status' => 'verstuurd', 'aantal' => count( $ontvangers ) );
+}
+
 /* ---------- Onder Gereedschap: laatste resultaat en een knop ---------- */
 
 add_action( 'admin_menu', function () {
 	add_management_page( 'Artikelen ophalen', 'Artikelen ophalen', 'manage_options', 'ev-ophalen', function () {
 		if ( isset( $_POST['ev_nu'] ) && check_admin_referer( 'ev_ophalen_nu' ) ) {
 			ev_ophalen_uitvoeren();
+		}
+		if ( isset( $_POST['ev_ontvangers'] ) && check_admin_referer( 'ev_rapport_ontvangers' ) ) {
+			$lijst = array_filter( array_map( 'sanitize_email', array_map( 'trim', explode( ',', wp_unslash( $_POST['ev_ontvangers'] ) ) ) ), 'is_email' );
+			update_option( 'ev_rapport_ontvangers', implode( ', ', $lijst ), false );
 		}
 		$laatst = get_option( 'ev_ophalen_laatst' );
 		echo '<div class="wrap"><h1>Artikelen ophalen</h1><p>Bron: <code>' . esc_html( EV_BRON_BASIS ) . '</code></p>';
@@ -300,7 +359,14 @@ add_action( 'admin_menu', function () {
 		}
 		echo '<form method="post">';
 		wp_nonce_field( 'ev_ophalen_nu' );
-		echo '<p><button class="button button-primary" name="ev_nu" value="1">Nu ophalen</button></p></form></div>';
+		echo '<p><button class="button button-primary" name="ev_nu" value="1">Nu ophalen</button></p></form>';
+		$rap = get_option( 'ev_rapport_laatst' );
+		echo '<h2>Weekmail</h2><p>Elke maandag om 8:00 stuurt de server het weekoverzicht van alle sites; deze site mailt het naar de adressen hieronder (gescheiden door komma\'s).</p>';
+		echo '<form method="post">';
+		wp_nonce_field( 'ev_rapport_ontvangers' );
+		echo '<p><input type="text" class="regular-text" style="width:480px" name="ev_ontvangers" value="' . esc_attr( get_option( 'ev_rapport_ontvangers', '' ) ) . '"> ';
+		echo '<button class="button">Bewaren</button></p></form>';
+		echo '<p>Laatste weekmail: ' . ( $rap ? esc_html( wp_date( 'j-n-Y H:i', $rap['tijd'] ) . ', ' . $rap['uitkomst'] ) : 'nog niet' ) . '</p></div>';
 	} );
 } );
 
