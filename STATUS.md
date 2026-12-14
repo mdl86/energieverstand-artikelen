@@ -84,7 +84,7 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 
 ## Open
 
-- Bing Webmaster Tools: aanmelden door Search Console te importeren.
+- Bing Webmaster Tools: klaar (14 december 2026). Beide sites geïmporteerd uit Search Console (alleen leesrecht), sitemap `wp-sitemap.xml` ingediend; Bing heeft tot 48 uur nodig voor de eerste cijfers.
 - Daisycon heeft energieverstand goedgekeurd (gemeld door de eigenaar op 14 december 2026). `robot.json`: categorieën Energie (42) en Duurzaam (48), elke maandag 6 nieuwe aanmeldingen, niet bij 'zakelijk' en 'foodello'. Goedgekeurde campagnes komen 's nachts vanzelf in `AFFILIATE.md` en `banners.json`. Eerste automatische aanmeldingen: maandag 21 december 2026.
 - Op 14 december 2026 met de hand aangemeld (op verzoek van de eigenaar): direct goedgekeurd Daisycon Energievergelijker NL (13017) en energiedirect (924); aangevraagd Vattenfall (2036), Energie van Budget Thuis (9946), Essent (9787), Eneco (12392) en Innova (15501). Voorwaarden van Vattenfall en Eneco staan onder in `AFFILIATE.md`.
 - 14 december 2026 (middag): links en banners van de Energievergelijker en energiedirect met de hand in `AFFILIATE.md` en `banners.json` gezet in het formaat van `daisycon.py` (de nachtelijke run neemt het over). Bannervoorkeur in `robot.json` (`daisycon_banner_voorkeur`): energiedirect 1825929 (300x250) en 1780254 (970x250), zodat de nacht geen verlopen Black Friday-banner kiest. Links in lopende tekst komen alleen waar een winkel al genoemd wordt; dat was nog nergens het geval.
