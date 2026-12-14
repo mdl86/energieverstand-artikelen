@@ -35,9 +35,15 @@
     "BE"
   ],
   "daisycon_banner_voorkeur": [],
-  "daisycon_categorieen": [],
-  "daisycon_aanmelden_per_week": 0,
-  "daisycon_blokkade": [],
+  "daisycon_categorieen": [
+    42,
+    48
+  ],
+  "daisycon_aanmelden_per_week": 6,
+  "daisycon_blokkade": [
+    "zakelijk",
+    "foodello"
+  ],
   "daisycon_aliassen": {},
   "foto_reservetermen": {
     "thuisbatterij": "solar panels house roof",
