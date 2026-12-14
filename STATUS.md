@@ -36,7 +36,7 @@ Laatst bijgewerkt: 14 december 2026 (weekmail, Analytics in het weekoverzicht, D
 
 Regels voor de inhoud: `REDACTIE.md`, `SJABLONEN.md`. Volgorde van onderwerpen: `ONDERWERPEN.md`. Toegestane affiliatelinks: `AFFILIATE.md` (leeg = geen links).
 
-Reserve: de geplande taak "Energieverstand – nieuw artikel" in Claude (in de cloud, ma/wo/vr 12:07) doet hetzelfde zonder server. Hij staat sinds 30 november 2026 uit, omdat de robot het overnam. Niet tegelijk met de robot aanzetten, anders komen er dubbele artikelen.
+Reserve: de oude geplande taak "Energieverstand – nieuw artikel" (uit sinds 30 november 2026) is op 14 december 2026 op verzoek van de eigenaar verwijderd. Het vangnet (zie hieronder) vangt een mislukte robotrun op.
 
 ## Artikelen
 
@@ -88,7 +88,6 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Daisycon heeft energieverstand goedgekeurd (gemeld door de eigenaar op 14 december 2026). `robot.json`: categorieën Energie (42) en Duurzaam (48), elke maandag 6 nieuwe aanmeldingen, niet bij 'zakelijk' en 'foodello'. Goedgekeurde campagnes komen 's nachts vanzelf in `AFFILIATE.md` en `banners.json`. Eerste automatische aanmeldingen: maandag 21 december 2026.
 - Op 14 december 2026 met de hand aangemeld (op verzoek van de eigenaar): direct goedgekeurd Daisycon Energievergelijker NL (13017) en energiedirect (924); aangevraagd Vattenfall (2036), Energie van Budget Thuis (9946), Essent (9787), Eneco (12392) en Innova (15501). Voorwaarden van Vattenfall en Eneco staan onder in `AFFILIATE.md`.
 - 14 december 2026 (middag): links en banners van de Energievergelijker en energiedirect met de hand in `AFFILIATE.md` en `banners.json` gezet in het formaat van `daisycon.py` (de nachtelijke run neemt het over). Bannervoorkeur in `robot.json` (`daisycon_banner_voorkeur`): energiedirect 1825929 (300x250) en 1780254 (970x250), zodat de nacht geen verlopen Black Friday-banner kiest. Links in lopende tekst komen alleen waar een winkel al genoemd wordt; dat was nog nergens het geval.
-- Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
 - Geen aparte dataset voor terugleverkosten (besloten 9 december 2026). Bij het ophalen van de tarieven bleek dat minstens zeven sites al een tabel "terugleverkosten 2027 per leverancier" bijhouden (onder meer keuze.nl, energievergelijk.nl, e-wndr.nl en zonnesaldo.nl, deels met een controledatum per regel) en dat vergelijkers en Zonneplan ook de vraag "zonder terugleverkosten" al bedienen. De robot schrijft de gewone artikelen (nr. 8 en 19 op de lijst). De subsidiezoeker per provincie en gemeente (nr. 7) eerst op dezelfde manier natrekken, met de zoekresultaten van die dag, voordat er iets gebouwd wordt. Het volledige plan staat in de STATUS van proudkids onder "Open".
 
 ## De robot op de server
