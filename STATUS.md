@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 11 december 2026 (run van 11:22 UTC goed: foto bij buurtbatterij en nieuw artikel subsidie-thuisbatterij-provincie-gemeente; daarvoor 9 december avond: buurtbatterij met de hand geplaatst, robot leest nu pdf's).
+Laatst bijgewerkt: 14 december 2026 (weekmail naar eigenaar en Myrthe, Analytics in het weekoverzicht, Daisycon goedgekeurd).
 
 ## De site
 
@@ -10,7 +10,7 @@ Laatst bijgewerkt: 11 december 2026 (run van 11:22 UTC goed: foto bij buurtbatte
 - Hosting en domein: mijn.host, Starter-pakket (gedeeld met zwolsblond.nl). Domein geregistreerd op 29 november 2026.
 - WordPress, sitetaal Nederlands, tijdzone Amsterdam, adressen in de vorm `/titel/`.
 - Thema: Energieverstand (bron in `wordpress/thema/`). Op de site draait versie 1.0.4 (sinds 7 december 2026), gelijk aan deze map. Ontwerp: https://claude.ai/artifact/1zkJY97fmXGLJGEMYR86AF
-- Plugins: Energieverstand – artikelen ophalen 1.5.0 (live sinds 7 december 2026) (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
+- Plugins: Energieverstand – artikelen ophalen 1.6.0 (live sinds 14 december 2026; weekmail) (bron in `wordpress/plugin/`), LiteSpeed Cache, Site Kit by Google, Complianz (cookiemelding met weigerknop), WP Consent API (sinds 4 december 2026). Akismet en Hello Dolly staan uit.
 - Footer: "© 2026 energieverstand.nl. De informatie op deze site is algemeen en geen persoonlijk advies."
 - Contact op de site: info@energieverstand.nl (alias bij mijn.host; mail komt aan, getest 7 december 2026). Geen naam, bedrijfsnaam, adres of KVK-nummer op de site: uitdrukkelijke wens van de eigenaar.
 - WordPress-gebruiker heet naar buiten "Redactie". Auteurspagina's sturen door naar de homepage, de gebruikerslijst is dicht, geen gebruikers in de sitemap.
@@ -67,10 +67,18 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - Geen dubbele artikelen: hij draait ruim drie uur na de robot en schrijft alleen als er die dag geen nieuw artikel is. Niet verwarren met de oude, uitgeschakelde reservetaak "Energieverstand – nieuw artikel" (die blijft uit).
 - Mail aan de eigenaar (sinds 10 december 2026): geplande taak "Mail: nieuwe artikelen energieverstand en proudkids (ma/wo/vr)" om 16:37, na robot en vangnet. Alleen lezen; stuurt per site titel, adres, online of concept, robot of vangnet. Gaat naar het e-mailadres van zijn Claude-account.
 
+## Weekmail (sinds 14 december 2026)
+
+- Elke maandag maakt `daisycon.py rapport` (cron 6:13 UTC, op de server vanuit de proudkids-kloon) het weekoverzicht van beide sites, nu ook met bezoekers uit Google Analytics (GA4 Data API; property-id's als `ga4_property` in elk `robot.json`; telt alleen bezoekers die cookies accepteren). Om 8:00 Amsterdamse tijd biedt de server het aan bij energieverstand.nl (`POST /wp-json/energieverstand/v1/rapport`, plugin 1.6.0), die het met wp_mail verstuurt vanaf info@energieverstand.nl.
+- Ontvangers staan alleen in WordPress van energieverstand.nl (Gereedschap > Artikelen ophalen > Weekmail), niet in GitHub. Daar staat ook wanneer de laatste weekmail ging.
+- Beveiliging: de server maakt zelf een geheime sleutel (`~/artikelrobot/rapport-token`, alleen op de server); alleen de SHA-256-hash staat in `rapport-sleutel.json` in de map van energieverstand (wordt 's nachts door `daisycon.py bijwerken` gepusht). De plugin vergelijkt de hash; hooguit één mail per 5 dagen, hooguit 10 pogingen per uur.
+- Robotgebruiker `artikelrobot-rapport@…` is in Google Analytics van beide sites Kijker (14 december 2026); Google Analytics Data API staat aan in het Cloud-project "Sites rapport".
+- Eerste weekmail: maandag 21 december 2026. Nakijken: kwam hij aan, staan de bezoekers erin?
+
 ## Open
 
 - Bing Webmaster Tools: aanmelden door Search Console te importeren.
-- Na goedkeuring door Daisycon: aanmelden voor passende campagnes.
+- Daisycon heeft energieverstand goedgekeurd (gemeld door de eigenaar op 14 december 2026). `robot.json`: categorieën Energie (42) en Duurzaam (48), elke maandag 6 nieuwe aanmeldingen, niet bij 'zakelijk' en 'foodello'. Goedgekeurde campagnes komen 's nachts vanzelf in `AFFILIATE.md` en `banners.json`. Eerste automatische aanmeldingen: maandag 21 december 2026.
 - Beslissen of de uitgeschakelde reservetaak blijft staan of weg mag.
 - Geen aparte dataset voor terugleverkosten (besloten 9 december 2026). Bij het ophalen van de tarieven bleek dat minstens zeven sites al een tabel "terugleverkosten 2027 per leverancier" bijhouden (onder meer keuze.nl, energievergelijk.nl, e-wndr.nl en zonnesaldo.nl, deels met een controledatum per regel) en dat vergelijkers en Zonneplan ook de vraag "zonder terugleverkosten" al bedienen. De robot schrijft de gewone artikelen (nr. 8 en 19 op de lijst). De subsidiezoeker per provincie en gemeente (nr. 7) eerst op dezelfde manier natrekken, met de zoekresultaten van die dag, voordat er iets gebouwd wordt. Het volledige plan staat in de STATUS van proudkids onder "Open".
 
