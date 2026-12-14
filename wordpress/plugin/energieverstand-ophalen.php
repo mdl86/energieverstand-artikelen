@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Energieverstand – artikelen ophalen
  * Description: Houdt de beheerder buiten beeld (geen auteurspagina, geen gebruikerslijst) en haalt nieuwe artikelen op uit de GitHub-map mdl86/energieverstand-artikelen en plaatst ze. Leest alleen uit die ene map en laat alleen artikeltekst door.
- * Version: 1.6.0
+ * Version: 1.6.1
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -343,6 +343,19 @@ add_action( 'admin_menu', function () {
 		if ( isset( $_POST['ev_nu'] ) && check_admin_referer( 'ev_ophalen_nu' ) ) {
 			ev_ophalen_uitvoeren();
 		}
+		$ev_proef = '';
+		if ( isset( $_POST['ev_proef_aan'], $_POST['ev_proef_tekst'] ) && check_admin_referer( 'ev_rapport_proef' ) ) {
+			$aan   = sanitize_email( wp_unslash( $_POST['ev_proef_aan'] ) );
+			$tekst = sanitize_textarea_field( wp_unslash( $_POST['ev_proef_tekst'] ) );
+			if ( is_email( $aan ) && '' !== trim( $tekst ) ) {
+				$domein   = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+				$html     = '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#222;max-width:720px">' . nl2br( esc_html( $tekst ) ) . '</div>';
+				$gelukt   = wp_mail( $aan, 'Weekoverzicht (proef)', $html, array( 'Content-Type: text/html; charset=UTF-8', 'From: Redactie <info@' . $domein . '>' ) );
+				$ev_proef = $gelukt ? 'Proefmail verstuurd naar ' . $aan . '.' : 'Versturen mislukt (wp_mail gaf een fout).';
+			} else {
+				$ev_proef = 'Vul een geldig adres en een tekst in.';
+			}
+		}
 		if ( isset( $_POST['ev_ontvangers'] ) && check_admin_referer( 'ev_rapport_ontvangers' ) ) {
 			$lijst = array_filter( array_map( 'sanitize_email', array_map( 'trim', explode( ',', wp_unslash( $_POST['ev_ontvangers'] ) ) ) ), 'is_email' );
 			update_option( 'ev_rapport_ontvangers', implode( ', ', $lijst ), false );
@@ -366,7 +379,16 @@ add_action( 'admin_menu', function () {
 		wp_nonce_field( 'ev_rapport_ontvangers' );
 		echo '<p><input type="text" class="regular-text" style="width:480px" name="ev_ontvangers" value="' . esc_attr( get_option( 'ev_rapport_ontvangers', '' ) ) . '"> ';
 		echo '<button class="button">Bewaren</button></p></form>';
-		echo '<p>Laatste weekmail: ' . ( $rap ? esc_html( wp_date( 'j-n-Y H:i', $rap['tijd'] ) . ', ' . $rap['uitkomst'] ) : 'nog niet' ) . '</p></div>';
+		echo '<p>Laatste weekmail: ' . ( $rap ? esc_html( wp_date( 'j-n-Y H:i', $rap['tijd'] ) . ', ' . $rap['uitkomst'] ) : 'nog niet' ) . '</p>';
+		echo '<h2>Proefmail</h2><p>Stuurt een tekst via de mail van deze site naar één adres, om te testen of de weekmail aankomt.</p>';
+		if ( $ev_proef ) {
+			echo '<div class="notice notice-info"><p>' . esc_html( $ev_proef ) . '</p></div>';
+		}
+		echo '<form method="post">';
+		wp_nonce_field( 'ev_rapport_proef' );
+		echo '<p><input type="email" class="regular-text" name="ev_proef_aan" placeholder="adres"></p>';
+		echo '<p><textarea name="ev_proef_tekst" rows="12" style="width:100%;max-width:720px"></textarea></p>';
+		echo '<p><button class="button">Proefmail sturen</button></p></form></div>';
 	} );
 } );
 
