@@ -1,5 +1,16 @@
 [
  {
+  "programma_id": 2036,
+  "advertentie_id": 1987824,
+  "vorm": "blok",
+  "link": "https://lt45.net/c/?si=2036&li=1987824&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/2036/1987824/?wi=457574&ws=homepage",
+  "breedte": 300,
+  "hoogte": 250,
+  "bijgewerkt": "2026-12-07 13:16:34",
+  "programma": "Vattenfall"
+ },
+ {
   "programma_id": 924,
   "advertentie_id": 1825929,
   "vorm": "blok",
@@ -7,8 +18,19 @@
   "beeld": "https://static-dscn.net/924/1825929/?wi=457574&ws=homepage",
   "breedte": 300,
   "hoogte": 250,
-  "bijgewerkt": "",
+  "bijgewerkt": "2024-04-23 10:28:41",
   "programma": "energiedirect"
+ },
+ {
+  "programma_id": 2036,
+  "advertentie_id": 1990374,
+  "vorm": "breed",
+  "link": "https://lt45.net/c/?si=2036&li=1990374&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/2036/1990374/?wi=457574&ws=homepage",
+  "breedte": 970,
+  "hoogte": 250,
+  "bijgewerkt": "2026-12-07 13:16:34",
+  "programma": "Vattenfall"
  },
  {
   "programma_id": 924,
@@ -18,7 +40,7 @@
   "beeld": "https://static-dscn.net/924/1780254/?wi=457574&ws=homepage",
   "breedte": 970,
   "hoogte": 250,
-  "bijgewerkt": "",
+  "bijgewerkt": "2023-11-14 16:58:25",
   "programma": "energiedirect"
  }
 ]
