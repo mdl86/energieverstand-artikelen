@@ -59,5 +59,41 @@
     "stekkerbatterij": "solar panels balcony",
     "laadpaal": "electric car charging home",
     "regels-en-geld": "solar panels house roof"
+  },
+  "daisycon_trefwoorden": {
+    "energiedirect": [
+      "energieleverancier",
+      "energiecontract",
+      "terugleverkosten",
+      "terugleververgoeding",
+      "salderen",
+      "salderingsregeling",
+      "dynamisch energiecontract",
+      "dynamisch contract",
+      "vast contract",
+      "variabel contract",
+      "stroomprijs",
+      "energietarief",
+      "overstappen",
+      "teruglevering",
+      "zonnepanelen"
+    ],
+    "Vattenfall": [
+      "energieleverancier",
+      "energiecontract",
+      "terugleverkosten",
+      "terugleververgoeding",
+      "salderen",
+      "salderingsregeling",
+      "dynamisch energiecontract",
+      "dynamisch contract",
+      "vast contract",
+      "variabel contract",
+      "stroomprijs",
+      "energietarief",
+      "overstappen",
+      "teruglevering",
+      "zonnepanelen"
+    ]
   }
 }
