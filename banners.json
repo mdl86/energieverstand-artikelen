@@ -8,7 +8,9 @@
   "breedte": 300,
   "hoogte": 250,
   "bijgewerkt": "2026-12-07 13:16:34",
-  "programma": "Vattenfall"
+  "programma": "Vattenfall",
+  "artikelen": {},
+  "gewicht": 1
  },
  {
   "programma_id": 924,
@@ -19,7 +21,9 @@
   "breedte": 300,
   "hoogte": 250,
   "bijgewerkt": "2024-04-23 10:28:41",
-  "programma": "energiedirect"
+  "programma": "energiedirect",
+  "artikelen": {},
+  "gewicht": 1
  },
  {
   "programma_id": 2036,
@@ -30,7 +34,9 @@
   "breedte": 970,
   "hoogte": 250,
   "bijgewerkt": "2026-12-07 13:16:34",
-  "programma": "Vattenfall"
+  "programma": "Vattenfall",
+  "artikelen": {},
+  "gewicht": 1
  },
  {
   "programma_id": 924,
@@ -41,6 +47,8 @@
   "breedte": 970,
   "hoogte": 250,
   "bijgewerkt": "2023-11-14 16:58:25",
-  "programma": "energiedirect"
+  "programma": "energiedirect",
+  "artikelen": {},
+  "gewicht": 1
  }
 ]
