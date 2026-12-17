@@ -1,5 +1,31 @@
 [
  {
+  "programma_id": 9946,
+  "advertentie_id": 2010289,
+  "vorm": "blok",
+  "link": "https://dc.budgetthuis.nl/c/?si=9946&li=2010289&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/9946/2010289/?wi=457574&ws=homepage",
+  "breedte": 300,
+  "hoogte": 250,
+  "bijgewerkt": "2026-12-01 13:02:17",
+  "programma": "Energie van Budget Thuis",
+  "artikelen": {},
+  "gewicht": 1
+ },
+ {
+  "programma_id": 14759,
+  "advertentie_id": 1987489,
+  "vorm": "blok",
+  "link": "https://dc.budgetthuis.nl/c/?si=14759&li=1987489&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/14759/1987489/?wi=457574&ws=homepage",
+  "breedte": 300,
+  "hoogte": 250,
+  "bijgewerkt": "2026-11-02 09:58:13",
+  "programma": "Mobiel van Budget Thuis",
+  "artikelen": {},
+  "gewicht": 1
+ },
+ {
   "programma_id": 2036,
   "advertentie_id": 1987824,
   "vorm": "blok",
@@ -9,7 +35,17 @@
   "hoogte": 250,
   "bijgewerkt": "2026-12-07 13:16:34",
   "programma": "Vattenfall",
-  "artikelen": {},
+  "artikelen": {
+   "beste-thuisbatterij-met-stekker": 17,
+   "btw-terugvragen-thuisbatterij": 18,
+   "buurtbatterij": 16,
+   "energieleverancier-zonder-terugleverkosten": 40,
+   "enphase-thuisbatterij": 23,
+   "subsidie-thuisbatterij-provincie-gemeente": 18,
+   "subsidie-thuisbatterij": 20,
+   "thuisbatterij-capaciteit": 23,
+   "wat-kost-een-thuisbatterij": 18
+  },
   "gewicht": 1
  },
  {
@@ -22,6 +58,42 @@
   "hoogte": 250,
   "bijgewerkt": "2024-04-23 10:28:41",
   "programma": "energiedirect",
+  "artikelen": {
+   "beste-thuisbatterij-met-stekker": 8,
+   "btw-terugvragen-thuisbatterij": 12,
+   "buurtbatterij": 8,
+   "energieleverancier-zonder-terugleverkosten": 44,
+   "enphase-thuisbatterij": 11,
+   "subsidie-thuisbatterij-provincie-gemeente": 8,
+   "subsidie-thuisbatterij": 9,
+   "thuisbatterij-capaciteit": 9,
+   "wat-kost-een-thuisbatterij": 8
+  },
+  "gewicht": 1
+ },
+ {
+  "programma_id": 9946,
+  "advertentie_id": 2010334,
+  "vorm": "breed",
+  "link": "https://dc.budgetthuis.nl/c/?si=9946&li=2010334&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/9946/2010334/?wi=457574&ws=homepage",
+  "breedte": 970,
+  "hoogte": 250,
+  "bijgewerkt": "2026-12-01 13:02:17",
+  "programma": "Energie van Budget Thuis",
+  "artikelen": {},
+  "gewicht": 1
+ },
+ {
+  "programma_id": 14759,
+  "advertentie_id": 1987509,
+  "vorm": "breed",
+  "link": "https://dc.budgetthuis.nl/c/?si=14759&li=1987509&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/14759/1987509/?wi=457574&ws=homepage",
+  "breedte": 970,
+  "hoogte": 250,
+  "bijgewerkt": "2026-11-02 09:58:13",
+  "programma": "Mobiel van Budget Thuis",
   "artikelen": {},
   "gewicht": 1
  },
@@ -35,7 +107,17 @@
   "hoogte": 250,
   "bijgewerkt": "2026-12-07 13:16:34",
   "programma": "Vattenfall",
-  "artikelen": {},
+  "artikelen": {
+   "beste-thuisbatterij-met-stekker": 17,
+   "btw-terugvragen-thuisbatterij": 18,
+   "buurtbatterij": 16,
+   "energieleverancier-zonder-terugleverkosten": 40,
+   "enphase-thuisbatterij": 23,
+   "subsidie-thuisbatterij-provincie-gemeente": 18,
+   "subsidie-thuisbatterij": 20,
+   "thuisbatterij-capaciteit": 23,
+   "wat-kost-een-thuisbatterij": 18
+  },
   "gewicht": 1
  },
  {
@@ -48,7 +130,17 @@
   "hoogte": 250,
   "bijgewerkt": "2023-11-14 16:58:25",
   "programma": "energiedirect",
-  "artikelen": {},
+  "artikelen": {
+   "beste-thuisbatterij-met-stekker": 8,
+   "btw-terugvragen-thuisbatterij": 12,
+   "buurtbatterij": 8,
+   "energieleverancier-zonder-terugleverkosten": 44,
+   "enphase-thuisbatterij": 11,
+   "subsidie-thuisbatterij-provincie-gemeente": 8,
+   "subsidie-thuisbatterij": 9,
+   "thuisbatterij-capaciteit": 9,
+   "wat-kost-een-thuisbatterij": 8
+  },
   "gewicht": 1
  }
 ]

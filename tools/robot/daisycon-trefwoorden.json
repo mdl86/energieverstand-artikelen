@@ -2,105 +2,426 @@
  "924": {
   "naam": "energiedirect",
   "woorden": [
-   "energiedirect"
+   "energiedirect",
+   "energieleverancier",
+   "energiecontract",
+   "stroomcontract",
+   "gascontract",
+   "vast energiecontract",
+   "variabel energiecontract",
+   "groene stroom",
+   "stroomtarief",
+   "gastarief",
+   "energierekening",
+   "overstappen energieleverancier",
+   "energievergelijker",
+   "salderen zonnepanelen",
+   "terugleveren stroom",
+   "dynamisch energiecontract",
+   "energiebelasting",
+   "jaarverbruik kwh",
+   "netbeheerder",
+   "stroomleverancier",
+   "energiemaatschappij"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "2036": {
   "naam": "Vattenfall",
   "woorden": [
-   "vattenfall"
+   "vattenfall",
+   "zonnepanelen",
+   "warmtepomp",
+   "groene stroom",
+   "energiecontract",
+   "stroomcontract",
+   "gascontract",
+   "energieleverancier",
+   "laadpaal",
+   "thuisbatterij",
+   "vaste energieprijs",
+   "variabel energiecontract",
+   "overstappen energieleverancier",
+   "wisselen van energieleverancier",
+   "slimme meter",
+   "terugleververgoeding",
+   "salderen",
+   "duurzame stroom",
+   "warmtepomp subsidie"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "7401": {
   "naam": "Daisycon Comparison Tools",
   "woorden": [
-   "daisycon comparison tools"
+   "daisycon comparison tools",
+   "energievergelijker",
+   "energieleverancier vergelijken",
+   "overstappen energieleverancier",
+   "vast energiecontract",
+   "variabel energiecontract",
+   "dynamisch energiecontract",
+   "stroomcontract vergelijken",
+   "gascontract vergelijken",
+   "goedkoopste stroomleverancier",
+   "groene stroom contract",
+   "energiecontract opzeggen",
+   "terugleverkosten zonnepanelen",
+   "vaste leveringskosten",
+   "energierekening verlagen",
+   "stroomtarief per kwh"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "13017": {
   "naam": "Daisycon: Energievergelijker NL",
   "woorden": [
-   "daisycon: energievergelijker nl"
+   "daisycon: energievergelijker nl",
+   "energiecontract",
+   "energieleverancier wisselen",
+   "energierekening",
+   "vaste energieprijs",
+   "variabel energiecontract",
+   "stroomcontract",
+   "gascontract",
+   "dynamisch energiecontract",
+   "energievergelijker",
+   "overstappen energieleverancier",
+   "terugleverkosten",
+   "zonnepanelen terugleveren",
+   "salderen",
+   "energieleverancier vergelijken",
+   "jaarverbruik kwh",
+   "stroomverbruik per jaar",
+   "energiebelasting",
+   "groene stroom",
+   "opzegkosten energiecontract",
+   "leveringsvoorwaarden energie"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "13018": {
   "naam": "Daisycon: Dating Compare-website.com/Widget",
   "woorden": [
-   "daisycon: dating compare-website.com/widget"
+   "daisycon: dating compare-website.com/widget",
+   "datingsite",
+   "online dating",
+   "datingapp",
+   "partner zoeken",
+   "relatie zoeken",
+   "singles",
+   "alleenstaand",
+   "eenzaamheid",
+   "match",
+   "kennismaken",
+   "date",
+   "liefde",
+   "vriendschap zoeken",
+   "dating vergelijken",
+   "single over 40",
+   "zoeken naar liefde",
+   "profiel aanmaken"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "13019": {
   "naam": "Daisycon: Boekhoudsoftware-vergelijker",
   "woorden": [
-   "daisycon: boekhoudsoftware-vergelijker"
+   "daisycon: boekhoudsoftware-vergelijker",
+   "boekhoudsoftware",
+   "boekhoudpakket",
+   "factuurprogramma",
+   "facturatiesoftware",
+   "zzp administratie",
+   "eenmanszaak administratie",
+   "btw-aangifte",
+   "kwartaalaangifte btw",
+   "omzetbelasting ondernemer",
+   "jaarrekening opstellen",
+   "urenregistratie",
+   "bankkoppeling boekhouding",
+   "exact online",
+   "moneybird",
+   "twinfield",
+   "zakelijke boekhouding",
+   "administratie bijhouden",
+   "ondernemersadministratie",
+   "boekhoudkantoor",
+   "jaaropgave zzp"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "13021": {
   "naam": "Daisycon: Alles-in-één-vergelijker",
   "woorden": [
-   "daisycon: alles-in-één-vergelijker"
+   "daisycon: alles-in-één-vergelijker",
+   "energieleverancier vergelijken",
+   "energiecontract afsluiten",
+   "overstappen energieleverancier",
+   "vast energiecontract",
+   "variabel energiecontract",
+   "dynamisch energiecontract",
+   "stroomcontract",
+   "gascontract",
+   "groene stroom",
+   "stroomtarief",
+   "gastarief",
+   "energierekening verlagen",
+   "jaarverbruik kilowattuur",
+   "terugleverkosten zonnepanelen",
+   "salderen zonnepanelen",
+   "energieleverancier overstappen",
+   "energievergelijkingssite",
+   "opzegtermijn energiecontract",
+   "kosten energiecontract"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "13022": {
   "naam": "Daisycon: Sim only-vergelijker",
   "woorden": [
-   "daisycon: sim only-vergelijker"
+   "daisycon: sim only-vergelijker",
+   "sim only",
+   "simkaart",
+   "mobiel abonnement",
+   "telefoonabonnement",
+   "mobiele provider",
+   "providerwissel",
+   "nummer behouden",
+   "belminuten",
+   "datavolume",
+   "gigabyte data",
+   "mobiel dataabonnement",
+   "onbeperkt bellen",
+   "maandelijks opzegbaar",
+   "abonnement zonder telefoon",
+   "mobiele data",
+   "overstappen van provider",
+   "sim-only abonnement",
+   "mobiel vergelijken"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "13025": {
   "naam": "Daisycon: Holiday comparison tool",
   "woorden": [
-   "daisycon: holiday comparison tool"
+   "daisycon: holiday comparison tool",
+   "vakantiehuis",
+   "vliegvakantie",
+   "all-inclusive vakantie",
+   "last minute reis",
+   "zonvakantie",
+   "reisaanbieding",
+   "vakantiewoning",
+   "vakantiepark",
+   "vakantiebestemming",
+   "reisarrangement",
+   "huurauto",
+   "hotelkamer",
+   "pakketreis",
+   "vliegticket",
+   "vakantieverblijf",
+   "wintersport",
+   "camping vakantie",
+   "reisbureau",
+   "vakantie vergelijken",
+   "goedkope vliegtickets"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "16161": {
   "naam": "Daisycon: Autoleasevergelijker",
   "woorden": [
-   "daisycon: autoleasevergelijker"
+   "daisycon: autoleasevergelijker",
+   "autolease",
+   "private lease",
+   "leaseauto",
+   "auto lease vergelijken",
+   "leasetermijn",
+   "maandbedrag lease",
+   "leasecontract",
+   "bijtelling",
+   "bijtellingspercentage",
+   "elektrische leaseauto",
+   "operationele lease",
+   "financial lease",
+   "kilometerpakket",
+   "restwaarde auto",
+   "leasemaatschappij",
+   "lease of kopen auto"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "17199": {
   "naam": "Daisycon: Market Research Widget/Joinpanels",
   "woorden": [
-   "daisycon: market research widget/joinpanels"
+   "daisycon: market research widget/joinpanels",
+   "marktonderzoek",
+   "consumentenpanel",
+   "online enquête",
+   "vragenlijst invullen",
+   "meedoen aan onderzoek",
+   "betaald onderzoek",
+   "panelleden",
+   "tevredenheidsonderzoek",
+   "klanttevredenheid onderzoek",
+   "enquête energieleverancier",
+   "beloning voor deelname",
+   "geld verdienen met enquêtes",
+   "onderzoekspanel",
+   "productonderzoek",
+   "consumentenonderzoek",
+   "deelnemen aan panel",
+   "mening geven over energieleveranciers",
+   "vragenlijst over energiegebruik"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "17376": {
   "naam": "Daisycon: Uitvaartverzekeringentool",
   "woorden": [
-   "daisycon: uitvaartverzekeringentool"
+   "daisycon: uitvaartverzekeringentool",
+   "uitvaartverzekering",
+   "uitvaartkosten",
+   "uitvaartverzorger",
+   "begrafenisverzekering",
+   "begrafenis",
+   "crematie",
+   "begraafplaats",
+   "uitvaart regelen",
+   "nabestaanden",
+   "uitvaartcentrum",
+   "funerele kosten",
+   "rouwkaart",
+   "lijkwagen",
+   "ceremonie na overlijden",
+   "crematiekosten",
+   "begrafenisondernemer",
+   "uitvaartpolis",
+   "overlijdensrisicoverzekering",
+   "nalatenschap regelen",
+   "uitvaartbegroting"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
  },
  "18835": {
   "naam": "Daisycon: Energievergelijker BE",
   "woorden": [
-   "daisycon: energievergelijker be"
+   "daisycon: energievergelijker be",
+   "energieleverancier vergelijken",
+   "energiecontract",
+   "variabel energiecontract",
+   "vast energiecontract",
+   "stroomcontract",
+   "gascontract",
+   "energietarief",
+   "dynamisch energiecontract",
+   "energieleverancier wisselen",
+   "energievergelijker",
+   "stroomprijs per kwh",
+   "vaste stroomprijs",
+   "groene stroom",
+   "energierekening",
+   "jaarverbruik kwh",
+   "netbeheerder",
+   "leveringstarief",
+   "opzegtermijn energiecontract",
+   "energiebelasting",
+   "stroomtarief"
   ],
-  "bron": "naam",
-  "datum": "2026-12-16"
+  "bron": "model",
+  "datum": "2026-12-17"
+ },
+ "9946": {
+  "naam": "Energie van Budget Thuis",
+  "woorden": [
+   "energie van budget thuis",
+   "energiecontract vergelijken",
+   "goedkoop energiecontract",
+   "budgetcontract stroom",
+   "energieleverancier overstappen",
+   "vast energiecontract",
+   "variabel energiecontract",
+   "stroomtarief per kilowattuur",
+   "gastarief per kubieke meter",
+   "energierekening verlagen",
+   "voorschotbedrag energienota",
+   "betalingsregeling energieschuld",
+   "prepaid stroom",
+   "energiearmoede",
+   "energietoeslag aanvragen",
+   "afsluiting stroom voorkomen",
+   "maandelijkse termijnen energie",
+   "terugleververgoeding zonnepanelen",
+   "stroom en gas combinatiekorting"
+  ],
+  "bron": "model",
+  "datum": "2026-12-17"
+ },
+ "14524": {
+  "naam": "Internet van Budget Thuis",
+  "woorden": [
+   "internet van budget thuis",
+   "internetabonnement",
+   "internetaansluiting",
+   "internetprovider",
+   "budget internetabonnement",
+   "goedkoop internetabonnement",
+   "glasvezelaansluiting",
+   "glasvezel internet",
+   "kabelinternet",
+   "dsl-aansluiting",
+   "internet zonder abonnementskosten",
+   "maandelijks opzegbaar internet",
+   "internetpakket",
+   "wifi-router",
+   "modem huren",
+   "internet overstappen",
+   "internetdienst vergelijken",
+   "snel internet thuis",
+   "internet bundelen met tv",
+   "internetkosten per maand",
+   "providerwissel internet"
+  ],
+  "bron": "model",
+  "datum": "2026-12-17"
+ },
+ "14759": {
+  "naam": "Mobiel van Budget Thuis",
+  "woorden": [
+   "mobiel van budget thuis",
+   "mobiel abonnement",
+   "simkaart",
+   "simonly abonnement",
+   "databundel",
+   "gb mobiele data",
+   "belminuten",
+   "onbeperkt bellen",
+   "telefoonabonnement",
+   "smartphone abonnement",
+   "prepaid simkaart",
+   "mobiel internet",
+   "sms-bundel",
+   "providerwissel",
+   "goedkoop mobiel abonnement",
+   "esim",
+   "opladen smartphone",
+   "mobiele telefoon",
+   "dataverbruik"
+  ],
+  "bron": "model",
+  "datum": "2026-12-17"
  }
 }
