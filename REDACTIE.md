@@ -14,7 +14,8 @@ Zoek en lees minstens vier bronnen, waarvan minstens twee van dit soort: Rijksov
 
 Harde regels:
 
-- Geen cijfer, bedrag, percentage, datum of regel zonder bron die je in deze run zelf hebt opgehaald. Niets uit je geheugen.
+- Geen cijfer, bedrag, percentage, datum of regel zonder bron die je voor dit artikel zelf hebt opgehaald. Niets uit je geheugen.
+- Schrijf nooit over hoe het artikel is gemaakt. Dus niet over 'deze run', 'opgehaalde bronnen', 'de bronnen voor dit artikel', wat je 'niet hebt kunnen vaststellen' of welke bronnen ontbraken. De lezer wil antwoorden, geen werkverslag. Kun je een vraag niet met bronnen beantwoorden, laat die vraag dan weg.
 - Prijzen altijd met "gecheckt op" en de datum van vandaag, plus de naam van de winkel of fabrikant.
 - Zeg nooit dat de redactie iets heeft getest. Wij testen niets.
 - Geen persoonlijk financieel, fiscaal of juridisch advies. Leg uit hoe het zit en verwijs voor de eigen situatie naar de officiële instantie.
@@ -36,7 +37,7 @@ De site verdient geld met affiliatelinks (onder meer via Daisycon). Dat mag de i
 
 ## Merk- en productartikelen
 
-Bij een onderwerp over één merk of product beschrijf je wat de fabrikant of verkoper zelf opgeeft (capaciteit, vermogen, prijs, garantie), steeds met "fabrikant" of "verkoper" erbij en prijzen met "gecheckt op". Vul dat aan met wat onafhankelijke bronnen zeggen. Schrijf nooit alsof de redactie het product heeft gebruikt of getest, en noem het artikel geen review of test. Ook hier gelden minstens vier bronnen, waarvan twee van het officiële soort.
+Bij een onderwerp over één merk of product beschrijf je wat de fabrikant of verkoper zelf opgeeft (capaciteit, vermogen, prijs, garantie), steeds met "fabrikant" of "verkoper" erbij en prijzen met "gecheckt op". Vul dat aan met wat onafhankelijke bronnen zeggen. Schrijf nooit alsof de redactie het product heeft gebruikt of getest, en noem het artikel geen review of test. Ook hier gelden minstens vier bronnen, waarvan twee van het officiële soort. Heb je geen pagina van het merk of de verkoper zelf, dan schrijf je het artikel niet: een merkartikel zonder productgegevens helpt niemand. Zoek bij een merk ook naar veiligheidswaarschuwingen en terugroepacties en zet die bovenaan.
 
 ## Stap 3: schrijven
 

@@ -1,6 +1,6 @@
 # Onderwerpen
 
-Volgorde is prioriteit. Formaat: slug | titel | categorie | belangrijkste zoekwoorden.
+Volgorde is prioriteit. Formaat: slug | titel | categorie | belangrijkste zoekwoorden. Bij een merk of product komt er een veld `domeinen: merk.nl` bij: de eigen site(s) waar de robot productgegevens mag ophalen.
 
 1. wat-kost-een-thuisbatterij | Wat kost een thuisbatterij? | thuisbatterij | wat kost een thuisbatterij, thuisbatterij kosten, prijs thuisbatterij
 2. subsidie-thuisbatterij | Is er subsidie voor een thuisbatterij? | regels-en-geld | subsidie thuisbatterij, thuisbatterij subsidie
@@ -12,7 +12,7 @@ Volgorde is prioriteit. Formaat: slug | titel | categorie | belangrijkste zoekwo
 8. energieleverancier-zonder-terugleverkosten | Energieleverancier zonder terugleverkosten: waar let je op? | regels-en-geld | energieleverancier zonder terugleverkosten, stroomleverancier zonder terugleverkosten, energieleveranciers zonder terugleverkosten
 9. enphase-thuisbatterij | Enphase thuisbatterij: prijs, capaciteit en aandachtspunten | thuisbatterij | enphase thuisbatterij
 10. aeg-thuisbatterij | AEG thuisbatterij: wat je moet weten | thuisbatterij | aeg thuisbatterij, aeg thuisbatterij albert heijn
-11. homewizard-thuisbatterij | HomeWizard thuisbatterij: wat je moet weten | stekkerbatterij | homewizard thuisbatterij, thuisbatterij homewizard
+11. homewizard-thuisbatterij | HomeWizard thuisbatterij: wat je moet weten | stekkerbatterij | homewizard thuisbatterij, thuisbatterij homewizard | domeinen: homewizard.com
 12. thuisbatterij-kopen | Thuisbatterij kopen: waar let je op? | thuisbatterij | thuisbatterij kopen, beste thuisbatterij
 13. is-een-thuisbatterij-rendabel | Is een thuisbatterij rendabel? | thuisbatterij | is een thuisbatterij rendabel, terugverdientijd thuisbatterij
 14. goedkoopste-thuisbatterij | Goedkoopste thuisbatterij: wat krijg je voor je geld? | thuisbatterij | goedkoopste thuisbatterij, goedkope thuisbatterij
@@ -21,13 +21,13 @@ Volgorde is prioriteit. Formaat: slug | titel | categorie | belangrijkste zoekwo
 17. thuisbatterij-zonder-zonnepanelen | Thuisbatterij zonder zonnepanelen: heeft dat zin? | thuisbatterij | thuisbatterij zonder zonnepanelen
 18. thuisbatterij-dynamisch-contract | Thuisbatterij en een dynamisch energiecontract | regels-en-geld | thuisbatterij dynamisch contract, slimme thuisbatterij
 19. terugleverkosten | Terugleverkosten: wat zijn het en hoe hoog zijn ze? | regels-en-geld | terugleverkosten, terugleverkosten zonnepanelen
-20. solaredge-thuisbatterij | SolarEdge thuisbatterij: prijs, capaciteit en aandachtspunten | thuisbatterij | solaredge thuisbatterij, thuisbatterij solaredge
-21. zonneplan-thuisbatterij | Zonneplan thuisbatterij: prijs en voorwaarden | thuisbatterij | zonneplan thuisbatterij, zonneplan thuisbatterij prijs
+20. solaredge-thuisbatterij | SolarEdge thuisbatterij: prijs, capaciteit en aandachtspunten | thuisbatterij | solaredge thuisbatterij, thuisbatterij solaredge | domeinen: solaredge.com
+21. zonneplan-thuisbatterij | Zonneplan thuisbatterij: prijs en voorwaarden | thuisbatterij | zonneplan thuisbatterij, zonneplan thuisbatterij prijs | domeinen: zonneplan.nl
 22. laadpaal-met-mid-meter | Laadpaal met MID-meter: wanneer heb je die nodig? | laadpaal | laadpaal met mid meter, mid meter laadpaal
-23. anker-thuisbatterij | Anker thuisbatterij: wat je moet weten | stekkerbatterij | anker thuisbatterij
-24. sessy-thuisbatterij | Sessy thuisbatterij: wat je moet weten | thuisbatterij | sessy thuisbatterij
-25. sigenergy-thuisbatterij | Sigenergy thuisbatterij: wat je moet weten | thuisbatterij | sigenergy thuisbatterij
-26. zendure-thuisbatterij | Zendure thuisbatterij: wat je moet weten | stekkerbatterij | zendure thuisbatterij
+23. anker-thuisbatterij | Anker thuisbatterij: wat je moet weten | stekkerbatterij | anker thuisbatterij | domeinen: ankersolix.com, anker.com
+24. sessy-thuisbatterij | Sessy thuisbatterij: wat je moet weten | thuisbatterij | sessy thuisbatterij | domeinen: sessy.nl
+25. sigenergy-thuisbatterij | Sigenergy thuisbatterij: wat je moet weten | thuisbatterij | sigenergy thuisbatterij | domeinen: sigenergy.com
+26. zendure-thuisbatterij | Zendure thuisbatterij: wat je moet weten | stekkerbatterij | zendure thuisbatterij | domeinen: zendure.nl, zendure.com
 27. laadpaal-installatie | Laadpaal laten installeren: wat komt erbij kijken? | laadpaal | laadpaal installatie, installatie laadpaal
 28. thuisbatterij-registreren | Thuisbatterij registreren bij energieleveren.nl: zo werkt het | regels-en-geld | thuisbatterij aanmelden, energieleveren thuisbatterij
 29. stekkerbatterij-veiligheid | Is een stekkerbatterij veilig? | stekkerbatterij | stekkerbatterij veilig, thuisbatterij brandgevaar
