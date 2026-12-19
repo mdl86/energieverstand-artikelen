@@ -423,5 +423,31 @@
   ],
   "bron": "model",
   "datum": "2026-12-17"
+ },
+ "15501": {
+  "naam": "Innova",
+  "woorden": [
+   "innova",
+   "energiecontract",
+   "vast energiecontract",
+   "variabel energiecontract",
+   "dynamisch energiecontract",
+   "groene stroom",
+   "stroomcontract",
+   "gascontract",
+   "energieleverancier overstappen",
+   "energieleverancier vergelijken",
+   "zonnepanelen",
+   "terugleveren",
+   "salderen",
+   "warmtepomp",
+   "stroomtarief",
+   "gastarief",
+   "energierekening verlagen",
+   "groene energieleverancier",
+   "energiebesparing thuis"
+  ],
+  "bron": "model",
+  "datum": "2026-12-19"
  }
 }

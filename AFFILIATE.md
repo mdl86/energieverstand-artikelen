@@ -18,6 +18,7 @@ Daisycon: Sim only-vergelijker | Daisycon | https://ds1.nl/c/?si=13022&li=184607
 Daisycon: Holiday comparison tool | Daisycon | https://ds1.nl/c/?si=13025&li=1846071&wi=457574&ws=artikel | winkel: vergelijkers.daisycon.com
 Internet van Budget Thuis | Daisycon | https://dc.budgetthuis.nl/c/?si=14524&li=1965294&wi=457574&ws=artikel | winkel: budgetthuis.nl
 Mobiel van Budget Thuis | Daisycon | https://dc.budgetthuis.nl/c/?si=14759&li=1987459&wi=457574&ws=artikel | winkel: www.budgetthuis.nl
+Innova | Daisycon | https://fr135.net/c/?si=15501&li=1844904&wi=457574&ws=artikel | winkel: www.innovaenergie.nl
 Daisycon: Autoleasevergelijker | Daisycon | https://ds1.nl/c/?si=16161&li=1846066&wi=457574&ws=artikel | winkel: vergelijkers.daisycon.com
 Daisycon: Market Research Widget/Joinpanels | Daisycon | https://ds1.nl/c/?si=17199&li=1814740&wi=457574&ws=artikel | winkel: www.daisycon.com
 Daisycon: Uitvaartverzekeringentool | Daisycon | https://ds1.nl/c/?si=17376&li=1846075&wi=457574&ws=artikel | winkel: vergelijkers.daisycon.com
