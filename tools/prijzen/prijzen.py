@@ -12,7 +12,7 @@ Bestanden:
   prijzen/JJJJ/JJJJ-MM-DD.json   de prijzen van één dag (Nederlandse tijd), in euro per MWh zoals de bron ze geeft
   prijzen/laatste.json           wat de site toont: gisteren, vandaag, morgen, een reeks per dag en per maand
 """
-import argparse, datetime as dt, json, pathlib, sys, time, urllib.request
+import argparse, datetime as dt, json, pathlib, sys, time, urllib.error, urllib.request
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -31,13 +31,17 @@ REEKS_DAGEN = 400
 
 
 def ophalen(start, eind):
-    """Geeft een lijst (unix, euro per MWh) voor start t/m eind (datums)."""
+    """Geeft een lijst (unix, euro per MWh) voor start t/m eind (datums), of None als de bron niet antwoordt.
+
+    De bron staat maar een beperkt aantal verzoeken toe. Zegt hij 'te veel verzoeken', dan wachten we zo lang
+    als hij vraagt (hooguit een paar minuten) en proberen het opnieuw; we gaan er niet omheen.
+    """
     url = API.format(start=start.isoformat(), eind=eind.isoformat())
-    fout = None
-    for poging in range(3):
+    for poging in range(4):
+        wachten = 30 * (2 ** poging)
         try:
-            verzoek = urllib.request.Request(url, headers={"User-Agent": "energieverstand.nl prijsarchief"})
-            with urllib.request.urlopen(verzoek, timeout=60) as antwoord:
+            verzoek = urllib.request.Request(url, headers={"User-Agent": "energieverstand.nl prijsarchief (info@energieverstand.nl)"})
+            with urllib.request.urlopen(verzoek, timeout=90) as antwoord:
                 gegevens = json.load(antwoord)
             tijden, prijzen = gegevens.get("unix_seconds") or [], gegevens.get("price") or []
             if len(tijden) != len(prijzen):
@@ -45,10 +49,17 @@ def ophalen(start, eind):
             if "MWh" not in str(gegevens.get("unit", "")):
                 raise ValueError("onverwachte eenheid: %r" % gegevens.get("unit"))
             return [(int(t), float(p)) for t, p in zip(tijden, prijzen) if p is not None]
-        except Exception as e:  # netwerk of een kapot antwoord: even wachten en opnieuw
-            fout = e
-            time.sleep(5 * (poging + 1))
-    raise SystemExit("ophalen mislukt: %s" % fout)
+        except urllib.error.HTTPError as e:
+            print("bron antwoordt met %s" % e.code, flush=True)
+            try:
+                wachten = max(wachten, min(300, int(e.headers.get("Retry-After", "0"))))
+            except (TypeError, ValueError):
+                pass
+        except Exception as e:  # netwerk of een kapot antwoord
+            print("ophalen lukte niet: %s" % e, flush=True)
+        if poging < 3:
+            time.sleep(wachten)
+    return None
 
 
 def per_dag(punten):
@@ -234,16 +245,25 @@ def main():
         if begin > eind or begin < dt.date(2015, 1, 1):
             raise SystemExit("ongeldige begindatum")
         blok = begin
+        gelukt = True
         while blok <= eind:
-            tot = min(blok + dt.timedelta(days=30), eind)
+            tot = min(blok + dt.timedelta(days=89), eind)
             # Een dag extra aan beide kanten: de bron rekent in een andere tijdzone dan wij.
             punten = ophalen(blok - dt.timedelta(days=1), tot + dt.timedelta(days=1))
+            if punten is None:
+                gelukt = False
+                break
             for dag, waarden in sorted(per_dag(punten).items()):
                 if blok <= dag <= tot and bewaar_dag(dag, waarden, nu):
                     nieuw += 1
             blok = tot + dt.timedelta(days=1)
-            if a.vanaf:
-                time.sleep(1)
+            if blok <= eind:
+                time.sleep(20)
+        if not gelukt:
+            print("de bron antwoordde niet; wat er al was blijft staan", flush=True)
+            if not nieuw:
+                maak_laatste(nu_dt)
+                raise SystemExit(1)
     veranderd = maak_laatste(nu_dt)
     print("dagen nieuw of gewijzigd: %d; laatste.json %s" % (nieuw, "bijgewerkt" if veranderd else "ongewijzigd"))
 
