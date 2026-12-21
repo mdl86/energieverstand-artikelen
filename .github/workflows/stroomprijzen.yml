@@ -1,0 +1,56 @@
+name: Stroomprijzen ophalen
+# Bewaart elke dag de kale stroomprijs (day-ahead, Nederland) in prijzen/ en werkt prijzen/laatste.json bij.
+# De prijzen van morgen komen rond 13:00 uur; daarom twee keer in de middag en één keer in de ochtend.
+on:
+  schedule:
+    - cron: '41 12 * * *'
+    - cron: '23 14 * * *'
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      vanaf:
+        description: 'Terugwerkend aanvullen vanaf (JJJJ-MM-DD); leeg = alleen de laatste dagen'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: stroomprijzen
+  cancel-in-progress: false
+jobs:
+  prijzen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prijzen ophalen
+        env:
+          VANAF: ${{ github.event.inputs.vanaf }}
+        run: |
+          if [[ "$VANAF" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            python3 tools/prijzen/prijzen.py --vanaf "$VANAF"
+          else
+            python3 tools/prijzen/prijzen.py
+          fi
+      - name: Bewaren
+        id: bewaren
+        run: |
+          git add prijzen
+          if git diff --cached --quiet; then
+            echo "veranderd=nee" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -c user.name=Redactie -c user.email=noreply@energieverstand.nl commit -q -m "Stroomprijzen: $(TZ=Europe/Amsterdam date +%Y-%m-%d)"
+          for poging in 1 2 3; do
+            if git push -q origin HEAD:main; then
+              echo "veranderd=ja" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git -c user.name=Redactie -c user.email=noreply@energieverstand.nl pull -q --rebase origin main
+          done
+          exit 1
+      - name: Site een seintje geven
+        if: steps.bewaren.outputs.veranderd == 'ja'
+        run: |
+          sleep 420
+          curl -fsS -m 60 "https://energieverstand.nl/wp-json/energieverstand/v1/ophalen" || true
