@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Haalt de kale stroomprijs (day-ahead, biedzone Nederland) op en bewaart die per dag.
 
-Bron: Bundesnetzagentur | SMARD.de, via api.energy-charts.info (licentie CC BY 4.0).
+Bron: Bundesnetzagentur | SMARD.de, via api.energy-charts.info. De API noemt CC BY 4.0; SMARD zelf meldt dat de
+licentie van groothandelsprijzen nog juridisch wordt onderzocht (zie STATUS.md). Altijd de bron vermelden.
 Draait dagelijks via .github/workflows/stroomprijzen.yml. Alleen de standaardbibliotheek.
 
   python3 tools/prijzen/prijzen.py                 # gisteren, vandaag en morgen ophalen, laatste.json bijwerken
@@ -19,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 MAP = ROOT / "prijzen"
 NL = ZoneInfo("Europe/Amsterdam")
 API = "https://api.energy-charts.info/price?bzn=NL&start={start}&end={eind}"
-BRON = {"naam": "Bundesnetzagentur | SMARD.de", "via": "energy-charts.info", "licentie": "CC BY 4.0"}
+BRON = {"naam": "Bundesnetzagentur | SMARD.de", "via": "energy-charts.info"}
 
 # Rekenaannames voor het voorbeeld 'één keer laden en ontladen per dag'.
 BTW = 0.21

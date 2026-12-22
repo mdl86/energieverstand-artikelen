@@ -519,7 +519,7 @@ function ev_stroomprijs_thuisbatterij() {
 		$uit .= '<figure class="wp-block-table"><table><thead><tr><th>Maand</th><th>Gemiddelde beursprijs per kWh</th><th>Uren met een prijs onder nul</th><th>Hoogst haalbaar met 5 kWh per dag</th></tr></thead><tbody>' . $rijen . '</tbody></table></figure>';
 	}
 
-	$uit .= '<p class="ev-klein">Bron prijzen: Bundesnetzagentur | SMARD.de (CC BY 4.0), dag-vooruitprijzen voor Nederland.'
+	$uit .= '<p class="ev-klein">Bron prijzen: Bundesnetzagentur | SMARD.de, beursprijzen voor de dag erna voor Nederland.'
 		. ( $p['bijgewerkt'] ? ' Bijgewerkt op ' . esc_html( wp_date( 'j F Y', $p['bijgewerkt'] ) ) . ' om ' . esc_html( wp_date( 'H:i', $p['bijgewerkt'] ) ) . ' uur.' : '' )
 		. ' Dit is een rekenvoorbeeld en geen advies.</p>';
 	return $uit . '</div>';
