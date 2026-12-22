@@ -2,7 +2,7 @@
 
 Lees dit eerst in elk gesprek over deze site. Werk het bij aan het eind van een gesprek waarin iets is veranderd: zet de datum bovenaan, pas de regels aan die niet meer kloppen, en zet wat je niet zeker weet onder "Onbekend". Geen wachtwoorden, sleutels of persoonsgegevens in dit bestand: de map is openbaar.
 
-Laatst bijgewerkt: 14 december 2026 (weekmail, Analytics in het weekoverzicht, Daisycon goedgekeurd).
+Laatst bijgewerkt: 22 december 2026 (stroomprijs-archief, plugin 1.7.0 met stroomprijsblok klaar om te uploaden, artikel thuisbatterij-opbrengst-vandaag staat klaar).
 
 ## De site
 
@@ -26,6 +26,17 @@ Laatst bijgewerkt: 14 december 2026 (weekmail, Analytics in het weekoverzicht, D
 - Gewicht naar opbrengst: zodra er minstens 100 kliks in 90 dagen zijn (`daisycon_gewicht_min_kliks`) krijgt elke campagne met 20+ kliks een gewicht 1 tot 5 naar opbrengst per klik (campagnes met minder kliks gewicht 2), en komen zwaardere campagnes vaker aan de beurt op de homepage en waar geen onderwerp past. Daarvoor is alles gelijk verdeeld.
 - Witruimte rond de advertenties op de homepage kleiner (24 px boven en onder de advertentie, 24 en 32 px voor de secties ervoor en erna), via een stukje CSS in de plugin.
 - Let op: de server start `daisycon.py` en haalt daarna pas de nieuwe versie op (de pull zit in het script zelf). Een wijziging aan `daisycon.py` werkt dus pas de tweede nacht. De eerste run met onderwerpkoppeling is daardoor die van 16 december 2026 (de run van 15 december draaide nog de oude versie; nagekeken).
+
+## Stroomprijzen en het blok 'thuisbatterij vandaag' (sinds 21 december 2026)
+
+- Keuze van de eigenaar (21 december 2026): klein bouwen, met de thuisbatterij als invalshoek. Een gewone pagina 'stroomprijs vandaag' (2.900 zoekopdrachten per maand) wint het niet van Zonneplan, Pure Energie, Keuze.nl en Overstappen.nl; dezelfde les als bij de terugleverkosten. De ochtendmail voor alles samen is op dezelfde dag afgevallen (botst met de scheiding van ander werk).
+- Archief: `prijzen/JJJJ/JJJJ-MM-DD.json`, de kale dag-vooruitprijs voor Nederland per kwartier (euro per MWh, Nederlandse dagen), aangevuld vanaf 1 oktober 2025. Bron: Bundesnetzagentur | SMARD.de via api.energy-charts.info, licentie CC BY 4.0 (bronvermelding verplicht; staat in het blok). Niet de Tibber-gegevens van de eigenaar: die blijven hierbuiten. 19 december 2026 ontbreekt (de bron gaf die dag onvolledig); het script kijkt elke run 7 dagen terug en vult zo'n gat vanzelf als de bron het aanvult.
+- `prijzen/laatste.json`: wat de site toont (gisteren, vandaag, morgen, een reeks van 400 dagen en 13 maanden). Alle rekenwerk zit in `tools/prijzen/prijzen.py`; de plugin maakt alleen op.
+- Rekenvoorbeeld: één ronde per dag, laden in de goedkoopste 3 uur, daarna gebruiken in de duurste 3 uur, 15% verlies (aanname), energiebelasting 9,161 cent (2026, Belastingdienst) en 8,80 cent (2027, sleuteltabel Belastingplan 2027) plus 21% btw, zonder opslag van de leverancier. Uitkomst is een bovengrens; dat staat erbij. In januari 2027 nakijken of de Belastingdienst het tarief 2027 bevestigt en zo nodig `ENERGIEBELASTING` in het script aanpassen.
+- Dagelijkse run: GitHub Actions `.github/workflows/stroomprijzen.yml` (12:41 en 14:23 UTC voor de prijzen van morgen, 4:17 UTC als reserve), commit als Redactie 'Stroomprijzen: <datum>', daarna een seintje aan de site. De bron staat maar weinig verzoeken toe (eerste poging gaf 'te veel verzoeken'); het script wacht dan en gaat er niet omheen. Met de hand: Actions > Stroomprijzen ophalen > Run workflow (veld 'vanaf' voor terugwerkend aanvullen).
+- Plugin 1.7.0 (in `wordpress/plugin/`, NOG NIET op de site; zip `energieverstand-ophalen-1.7.0.zip` op 22 december 2026 aan de eigenaar gegeven): haalt `prijzen/laatste.json` op bij elke ophaalronde, en een alinea met alleen `[stroomprijs:thuisbatterij]` wordt het blok (prijs van vandaag per uur, rekenvoorbeeld voor 2, 5 en 10 kWh, tabel per maand). Pagina's met het blok blijven hooguit een half uur in de LiteSpeed-cache en worden bij nieuwe cijfers of een nieuwe dag geleegd. Getest op een lokale WordPress met de echte cijfers, breed en op telefoonbreedte.
+- Artikel `thuisbatterij-opbrengst-vandaag` (met de hand geschreven, 9 bronnen) staat in `artikelen/` maar bewust NIET in `index.json`: met de oude plugin zou de invulplek als kale tekst op de site staan. Pas toevoegen aan `index.json` (met de versie uit het bestand) als plugin 1.7.0 op de site staat en de aparte controleur klaar is. De controleur is op 22 december gestart maar wachtte op toestemming van de eigenaar om bronnen op te halen; eigen nacontrole tegen de bronnen gaf geen afwijkingen.
+- De robot kent `[stroomprijs:...]` niet: bij het bijwerken na 90 dagen nakijken dat die alinea blijft staan.
 
 ## Scheiding van ander werk (sinds 14 december 2026)
 
@@ -129,6 +140,8 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 - 7 december 2026 (avond): thema 1.0.3 in deze map valt nooit meer terug op het WordPress-beheerdersadres (dat is privé); `[ev_email]` toont alleen een adres op @energieverstand.nl, anders info@energieverstand.nl. Nog niet geüpload (niet ingelogd), maar de live site toont al info@energieverstand.nl; scan van alle pagina's, feeds en wp-json/users: geen privé-adres gevonden. Uploaden bij de volgende keer inloggen.
 
 ## Onbekend
+
+- Of GitHub de geplande run van de stroomprijzen uit zichzelf start: de run van 22 december 4:17 UTC is niet gestart (alleen de twee met de hand gestarte runs van 21 december staan in de lijst). Nakijken na 12:41 UTC; start hij niet, dan de prijzen laten ophalen door de nachtelijke run op de server (`daisycon.py bijwerken`) of door cron op de server.
 
 - Wanneer Daisycon de media goedkeurt.
 - De robot op de server, voor zover bekend: Hetzner-server ubuntu-4gb-fsn1-2, map `~/artikelrobot/energieverstand`, eigen sleutel `ANTHROPIC_API_KEY_ENERGIEVERSTAND` in `~/artikelrobot/.env`, cron (UTC) nieuw ma/wo/vr 11:22 en bijwerken zo 12:07, log in `~/artikelrobot/logs/energieverstand.log`. Laatste artikel door de robot: 7 december 2026. Vanaf hier niet te controleren: of de cron-regels er nog zo staan (`crontab -l | grep artikelrobot`) en of de eigen sleutel echt in `.env` staat (anders valt hij terug op de algemene `ANTHROPIC_API_KEY`; te zien in console.anthropic.com).
