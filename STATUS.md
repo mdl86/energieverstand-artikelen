@@ -141,7 +141,7 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
 
 ## Onbekend
 
-- Of GitHub de geplande run van de stroomprijzen uit zichzelf start: de run van 22 december 4:17 UTC is niet gestart (alleen de twee met de hand gestarte runs van 21 december staan in de lijst). Nakijken na 12:41 UTC; start hij niet, dan de prijzen laten ophalen door de nachtelijke run op de server (`daisycon.py bijwerken`) of door cron op de server.
+- Hoe stipt GitHub de geplande run van de stroomprijzen start. Hij start wel uit zichzelf, maar laat: op 22 december 2026 kwam de eerste geplande run pas om 11:30 UTC (gepland 4:17 UTC) en was de run van 12:41 UTC om 13:20 UTC nog niet begonnen. Voor het archief maakt dat niet uit (elke run kijkt 7 dagen terug). Gaat de pagina live en moet de kolom 'Morgen' er vroeg in de middag staan, dan de prijzen laten ophalen door cron op de server in plaats van door GitHub.
 
 - Wanneer Daisycon de media goedkeurt.
 - De robot op de server, voor zover bekend: Hetzner-server ubuntu-4gb-fsn1-2, map `~/artikelrobot/energieverstand`, eigen sleutel `ANTHROPIC_API_KEY_ENERGIEVERSTAND` in `~/artikelrobot/.env`, cron (UTC) nieuw ma/wo/vr 11:22 en bijwerken zo 12:07, log in `~/artikelrobot/logs/energieverstand.log`. Laatste artikel door de robot: 7 december 2026. Vanaf hier niet te controleren: of de cron-regels er nog zo staan (`crontab -l | grep artikelrobot`) en of de eigen sleutel echt in `.env` staat (anders valt hij terug op de algemene `ANTHROPIC_API_KEY`; te zien in console.anthropic.com).
