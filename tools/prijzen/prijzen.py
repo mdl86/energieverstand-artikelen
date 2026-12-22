@@ -240,7 +240,7 @@ def main():
     vandaag = nu_dt.astimezone(NL).date()
     nieuw = 0
     if not a.alleen_rekenen:
-        begin = dt.date.fromisoformat(a.vanaf) if a.vanaf else vandaag - dt.timedelta(days=2)
+        begin = dt.date.fromisoformat(a.vanaf) if a.vanaf else vandaag - dt.timedelta(days=7)
         eind = vandaag + dt.timedelta(days=1)
         if begin > eind or begin < dt.date(2015, 1, 1):
             raise SystemExit("ongeldige begindatum")
