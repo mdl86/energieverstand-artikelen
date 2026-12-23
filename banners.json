@@ -68,6 +68,7 @@
    "subsidie-thuisbatterij-provincie-gemeente": 18,
    "subsidie-thuisbatterij": 20,
    "thuisbatterij-capaciteit": 23,
+   "thuisbatterij-opbrengst-vandaag": 30,
    "wat-kost-een-thuisbatterij": 18
   },
   "gewicht": 1
@@ -92,6 +93,7 @@
    "subsidie-thuisbatterij-provincie-gemeente": 8,
    "subsidie-thuisbatterij": 9,
    "thuisbatterij-capaciteit": 9,
+   "thuisbatterij-opbrengst-vandaag": 26,
    "wat-kost-een-thuisbatterij": 8
   },
   "gewicht": 1
@@ -165,6 +167,7 @@
    "subsidie-thuisbatterij-provincie-gemeente": 18,
    "subsidie-thuisbatterij": 20,
    "thuisbatterij-capaciteit": 23,
+   "thuisbatterij-opbrengst-vandaag": 30,
    "wat-kost-een-thuisbatterij": 18
   },
   "gewicht": 1
@@ -189,6 +192,7 @@
    "subsidie-thuisbatterij-provincie-gemeente": 8,
    "subsidie-thuisbatterij": 9,
    "thuisbatterij-capaciteit": 9,
+   "thuisbatterij-opbrengst-vandaag": 26,
    "wat-kost-een-thuisbatterij": 8
   },
   "gewicht": 1
