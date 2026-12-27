@@ -1,11 +1,9 @@
 name: Stroomprijzen ophalen
 # Bewaart elke dag de kale stroomprijs (day-ahead, Nederland) in prijzen/ en werkt prijzen/laatste.json bij.
-# De prijzen van morgen komen rond 13:00 uur; daarom twee keer in de middag en één keer in de ochtend.
+# Gestopt op 27 december 2026 op verzoek van de eigenaar: draait niet meer vanzelf, alleen nog met de hand
+# (Actions > Stroomprijzen ophalen > Run workflow). Weer aanzetten: zet onder 'on:' een regel 'schedule:' terug
+# met daaronder bijvoorbeeld "    - cron: '41 12 * * *'".
 on:
-  schedule:
-    - cron: '41 12 * * *'
-    - cron: '23 14 * * *'
-    - cron: '17 4 * * *'
   workflow_dispatch:
     inputs:
       vanaf:
