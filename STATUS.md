@@ -157,4 +157,5 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
   - Awin: met zoeken op energie en solar niets bruikbaars voor Nederland gevonden.
   - TradeDoubler: niet te bekijken zolang de site van welkvakantiepark daar wacht op validatie.
 - 27 december 2026, 21:45 (ja van de eigenaar): energieverstand.nl toegevoegd als extra site bij TradeTracker (#528292, Content publisher, Wonen en huizen; status Onder beoordeling), in het account van welkvakantiepark. Campagnes daar pas aanvragen na goedkeuring van de site en het ja van de eigenaar. Links van dit netwerk komen met de hand onder de daisycon-markeringen in `AFFILIATE.md`.
+- 27 december 2026, 21:50 (ja van de eigenaar): energieverstand.nl ook als extra pagina toegevoegd in het Awin-account van welkvakantiepark (3190639; branches Voorzieningen, Groen, Huis en tuin). Daar zijn nu nog geen energie-adverteerders voor Nederland gevonden; af en toe opnieuw kijken.
 
