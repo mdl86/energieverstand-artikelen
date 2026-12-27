@@ -156,4 +156,5 @@ De twee eerste artikelen staan alleen in WordPress, niet in `artikelen/`. De rob
   - TradeTracker: Energiek.nl 35 euro, Energiemarkt.nl 21, energie.vanons.org 21, Groenpand.nl 21, Easyswitch.nl 20, Overstappen.nl 20, om | nieuwe energie 14, Solarite.nl 12 (zonnepanelen, batterij, warmtepomp), adlar.com 35 (warmtepomp), Bluetti 5%, Wallboxdiscounter 5,25% (laadpaal), Offgridcentrum 6%.
   - Awin: met zoeken op energie en solar niets bruikbaars voor Nederland gevonden.
   - TradeDoubler: niet te bekijken zolang de site van welkvakantiepark daar wacht op validatie.
+- 27 december 2026, 21:45 (ja van de eigenaar): energieverstand.nl toegevoegd als extra site bij TradeTracker (#528292, Content publisher, Wonen en huizen; status Onder beoordeling), in het account van welkvakantiepark. Campagnes daar pas aanvragen na goedkeuring van de site en het ja van de eigenaar. Links van dit netwerk komen met de hand onder de daisycon-markeringen in `AFFILIATE.md`.
 
