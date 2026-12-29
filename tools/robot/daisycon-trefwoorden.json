@@ -449,5 +449,59 @@
   ],
   "bron": "model",
   "datum": "2026-12-19"
+ },
+ "9787": {
+  "naam": "Essent",
+  "woorden": [
+   "essent",
+   "energiecontract",
+   "vast energiecontract",
+   "variabel energiecontract",
+   "dynamisch energiecontract",
+   "stroomcontract",
+   "gascontract",
+   "energieleverancier overstappen",
+   "stroomleverancier vergelijken",
+   "groene stroom",
+   "terugleverkosten",
+   "terugleververgoeding",
+   "zonnepanelen salderen",
+   "energierekening",
+   "vastrecht energie",
+   "leveringstarief",
+   "jaarverbruik kwh",
+   "slimme meter",
+   "warmtepomp stroomtarief"
+  ],
+  "bron": "model",
+  "datum": "2026-12-29"
+ },
+ "13190": {
+  "naam": "Essent Zakelijk",
+  "woorden": [
+   "essent zakelijk",
+   "zakelijk energiecontract",
+   "energiecontract mkb",
+   "zakelijke stroom",
+   "zakelijke gas",
+   "bedrijfsstroom",
+   "energielevering bedrijven",
+   "energie-inkoop bedrijf",
+   "zakelijk stroomtarief",
+   "zakelijk gastarief",
+   "energierekening bedrijf",
+   "grootverbruik energie",
+   "groene stroom zakelijk",
+   "energieleverancier zakelijk",
+   "energiecontract ondernemer",
+   "zakelijke energieprijzen",
+   "energiezakelijk contract",
+   "bedrijfsenergie",
+   "energiekosten mkb",
+   "zakelijke energiemakelaar",
+   "energiebeheer bedrijf"
+  ],
+  "bron": "model",
+  "datum": "2026-12-29"
  }
 }

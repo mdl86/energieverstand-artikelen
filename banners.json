@@ -13,6 +13,37 @@
   "gewicht": 1
  },
  {
+  "programma_id": 9787,
+  "advertentie_id": 2021624,
+  "vorm": "blok",
+  "link": "https://lt45.net/c/?si=9787&li=2021624&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/9787/2021624/?wi=457574&ws=homepage",
+  "breedte": 300,
+  "hoogte": 250,
+  "bijgewerkt": "2026-12-18 13:33:23",
+  "programma": "Essent",
+  "artikelen": {
+   "energieleverancier-zonder-terugleverkosten": 18,
+   "homewizard-thuisbatterij": 8,
+   "is-een-thuisbatterij-rendabel": 9,
+   "salderingsregeling-stopt": 19
+  },
+  "gewicht": 1
+ },
+ {
+  "programma_id": 13190,
+  "advertentie_id": 1889357,
+  "vorm": "blok",
+  "link": "https://lt45.net/c/?si=13190&li=1889357&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/13190/1889357/?wi=457574&ws=homepage",
+  "breedte": 336,
+  "hoogte": 280,
+  "bijgewerkt": "2025-10-03 09:33:23",
+  "programma": "Essent Zakelijk",
+  "artikelen": {},
+  "gewicht": 1
+ },
+ {
   "programma_id": 15501,
   "advertentie_id": 1969071,
   "vorm": "blok",
@@ -28,6 +59,7 @@
    "energieleverancier-zonder-terugleverkosten": 16,
    "enphase-thuisbatterij": 8,
    "homewizard-thuisbatterij": 6,
+   "is-een-thuisbatterij-rendabel": 8,
    "salderingsregeling-stopt": 26,
    "subsidie-thuisbatterij-provincie-gemeente": 6,
    "subsidie-thuisbatterij": 6,
@@ -67,6 +99,7 @@
    "energieleverancier-zonder-terugleverkosten": 40,
    "enphase-thuisbatterij": 25,
    "homewizard-thuisbatterij": 34,
+   "is-een-thuisbatterij-rendabel": 27,
    "salderingsregeling-stopt": 56,
    "subsidie-thuisbatterij-provincie-gemeente": 18,
    "subsidie-thuisbatterij": 20,
@@ -93,6 +126,7 @@
    "energieleverancier-zonder-terugleverkosten": 44,
    "enphase-thuisbatterij": 13,
    "homewizard-thuisbatterij": 25,
+   "is-een-thuisbatterij-rendabel": 20,
    "salderingsregeling-stopt": 58,
    "subsidie-thuisbatterij-provincie-gemeente": 8,
    "subsidie-thuisbatterij": 9,
@@ -116,6 +150,37 @@
   "gewicht": 1
  },
  {
+  "programma_id": 9787,
+  "advertentie_id": 2021594,
+  "vorm": "breed",
+  "link": "https://lt45.net/c/?si=9787&li=2021594&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/9787/2021594/?wi=457574&ws=homepage",
+  "breedte": 970,
+  "hoogte": 250,
+  "bijgewerkt": "2026-12-18 13:33:22",
+  "programma": "Essent",
+  "artikelen": {
+   "energieleverancier-zonder-terugleverkosten": 18,
+   "homewizard-thuisbatterij": 8,
+   "is-een-thuisbatterij-rendabel": 9,
+   "salderingsregeling-stopt": 19
+  },
+  "gewicht": 1
+ },
+ {
+  "programma_id": 13190,
+  "advertentie_id": 1889359,
+  "vorm": "breed",
+  "link": "https://lt45.net/c/?si=13190&li=1889359&wi=457574&ws=homepage",
+  "beeld": "https://static-dscn.net/13190/1889359/?wi=457574&ws=homepage",
+  "breedte": 728,
+  "hoogte": 90,
+  "bijgewerkt": "2025-10-03 09:32:00",
+  "programma": "Essent Zakelijk",
+  "artikelen": {},
+  "gewicht": 1
+ },
+ {
   "programma_id": 15501,
   "advertentie_id": 1897047,
   "vorm": "breed",
@@ -131,6 +196,7 @@
    "energieleverancier-zonder-terugleverkosten": 16,
    "enphase-thuisbatterij": 8,
    "homewizard-thuisbatterij": 6,
+   "is-een-thuisbatterij-rendabel": 8,
    "salderingsregeling-stopt": 26,
    "subsidie-thuisbatterij-provincie-gemeente": 6,
    "subsidie-thuisbatterij": 6,
@@ -170,6 +236,7 @@
    "energieleverancier-zonder-terugleverkosten": 40,
    "enphase-thuisbatterij": 25,
    "homewizard-thuisbatterij": 34,
+   "is-een-thuisbatterij-rendabel": 27,
    "salderingsregeling-stopt": 56,
    "subsidie-thuisbatterij-provincie-gemeente": 18,
    "subsidie-thuisbatterij": 20,
@@ -196,6 +263,7 @@
    "energieleverancier-zonder-terugleverkosten": 44,
    "enphase-thuisbatterij": 13,
    "homewizard-thuisbatterij": 25,
+   "is-een-thuisbatterij-rendabel": 20,
    "salderingsregeling-stopt": 58,
    "subsidie-thuisbatterij-provincie-gemeente": 8,
    "subsidie-thuisbatterij": 9,
