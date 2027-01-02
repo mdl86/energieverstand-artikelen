@@ -107,6 +107,7 @@
    "subsidie-thuisbatterij": 20,
    "thuisbatterij-capaciteit": 23,
    "thuisbatterij-kopen": 24,
+   "thuisbatterij-met-noodstroom": 18,
    "wat-kost-een-thuisbatterij": 18
   },
   "gewicht": 1
@@ -247,6 +248,7 @@
    "subsidie-thuisbatterij": 20,
    "thuisbatterij-capaciteit": 23,
    "thuisbatterij-kopen": 24,
+   "thuisbatterij-met-noodstroom": 18,
    "wat-kost-een-thuisbatterij": 18
   },
   "gewicht": 1
